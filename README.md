@@ -1,5 +1,9 @@
 # Packers playoff tracker
 
+**[See it live](https://omarxqureshi.github.io/packers-tracker/)**
+
+Built with JavaScript and Python, with help from Claude Code.
+
 A web page that shows the Green Bay Packers' playoff odds, why they moved, and who to root for this week. During games, the odds update live.
 
 This is a fan project. It isn't connected to the Packers, the NFL or ESPN.
