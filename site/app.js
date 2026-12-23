@@ -61,8 +61,8 @@ class Cut {
     const label = this.rides[0].offsetHeight - number.offsetHeight;
     const left = this.rides[0].offsetLeft;
     // On a wide screen the number sits beside the headline, so it can go higher.
-    const title = $("h1", this.box);
-    const beside = title && left >= title.offsetLeft + title.offsetWidth;
+    const words = [...this.box.querySelectorAll(".face:first-child :is(h1, .since)")];
+    const beside = words.length && words.every((p) => left >= p.offsetLeft + p.offsetWidth);
     const above = $(beside ? ".top" : ".above", this.box);
     const top = above.offsetTop + above.offsetHeight + label + half + 16;
     const middle = heightAt(start, left + number.offsetWidth / 2);
