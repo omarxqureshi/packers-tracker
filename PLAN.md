@@ -10,7 +10,7 @@ A public web page, designed for a phone first, that shows the Packers' playoff o
 
 1. **The Cut.** One diagonal splits the screen. The gold area equals the playoff odds. A short headline says what the number means. A small mark shows last week's odds.
 2. **This week.** The Packers' own game comes first, then any game that moves the odds by a point or more. If the rest barely matter, it says so.
-3. **What if.** Every remaining game in the simulator, grouped by week. Tap a winner and the diagonal moves. Your odds stay beside the games on a computer, and in a slim bar at the bottom of the screen on a phone. One button resets it.
+3. **What if.** Every remaining game in the simulator, one week at a time. Tap a winner and the diagonal moves. Your odds sit beside the games on a computer, and in a slim bar at the bottom of the screen on a phone. One button resets it.
 4. **How the odds have moved.** One point per week. It starts with two real points, 18.7% and 17.1%. Earlier weeks aren't invented.
 5. **Jordan Love.** Passing yards, touchdowns, QBR and passer rating with league ranks, plus how close he is to career highs.
 6. **The team, ranked.** Points, passing and rushing on offense. Points, passing and rushing allowed, plus takeaways, on defense. Turnover margin overall.

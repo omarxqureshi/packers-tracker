@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:ital,wght@0,700;1,800&family=Sofia+Sans:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css">
-<script type="module" src="app.js"></script>
+<link rel="modulepreload" href="app.js">
 </head>
 <body data-state="loading">
 <main>
@@ -72,7 +72,10 @@
       </div>
       <p id="pick-note" class="soft" aria-live="polite"></p>
       </div>
-      <div id="picks"></div>
+      <div id="games">
+        <div id="week-tabs" role="group" aria-label="Week"></div>
+        <div id="picks"></div>
+      </div>
     </section>
 
     <section id="history" aria-labelledby="history-title">
@@ -117,8 +120,10 @@
 </main>
 <div class="failed" role="alert">
   <p>The odds didn’t load.</p>
-  <button id="retry" type="button">Try again</button>
+  <button type="button" onclick="location.reload()">Try again</button>
 </div>
 <noscript><p class="no-script">This page needs JavaScript to show the odds.</p></noscript>
+<!-- If any of the code doesn't arrive, say so instead of staying blank. -->
+<script type="module" src="app.js" onerror="document.body.dataset.state = 'failed'"></script>
 </body>
 </html>

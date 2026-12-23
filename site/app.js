@@ -226,6 +226,10 @@ class WhatIf {
       const button = event.target.closest("button");
       if (button) this.pick(button.dataset.game, button.dataset.team);
     });
+    $("#week-tabs").addEventListener("click", (event) => {
+      const tab = event.target.closest("button");
+      if (tab) this.showWeek(Number(tab.dataset.week));
+    });
     $("#win-out").addEventListener("click", () => {
       for (const g of this.data.games)
         if (g.home === saved.team || g.away === saved.team) this.picks.set(g.id, saved.team);
@@ -259,12 +263,16 @@ class WhatIf {
     const { data } = this;
     const ours = (g) => g.home === data.team || g.away === data.team;
     const swing = (g) => Math.abs(g.ifHome - g.ifAway);
-    const open = new Set([...document.querySelectorAll("#picks details[open]")].map((d) => d.dataset.week));
     const weeks = [...new Set(data.games.map((g) => g.week))];
-    $("#picks").replaceChildren(...weeks.map((week, i) => {
+    $("#week-tabs").replaceChildren(...weeks.map((week) => {
+      const tab = make("button", "", make("span", "", `Week ${week}`), make("small", ""));
+      tab.type = "button";
+      tab.dataset.week = week;
+      return tab;
+    }));
+    $("#picks").replaceChildren(...weeks.map((week) => {
       const games = data.games.filter((g) => g.week === week).sort((a, b) => ours(b) - ours(a) || swing(b) - swing(a));
-      const box = make("details", "week-picks",
-        make("summary", "", make("span", "", `Week ${week}`, make("small", ""))),
+      const box = make("div", "week-picks",
         ...games.map((g) => {
           const side = (team) => {
             const button = make("button", "", make("span", "", data.names[team]), make("small", ""));
@@ -278,9 +286,16 @@ class WhatIf {
           return pair;
         }));
       box.dataset.week = week;
-      box.open = open.size ? open.has(String(week)) : i === 0;
       return box;
     }));
+    // Stay on the week you were looking at, unless its games are all over.
+    this.showWeek(weeks.includes(this.week) ? this.week : weeks[0]);
+  }
+
+  showWeek(week) {
+    this.week = week;
+    for (const tab of document.querySelectorAll("#week-tabs button")) tab.setAttribute("aria-pressed", Number(tab.dataset.week) === week);
+    for (const box of document.querySelectorAll(".week-picks")) box.classList.toggle("shown", Number(box.dataset.week) === week);
   }
 
   count() {
@@ -306,9 +321,11 @@ class WhatIf {
       button.lastChild.textContent = words.percent(team === g.home ? g.homeChance : 1 - g.homeChance);
       button.parentNode.classList.toggle("picked", picks.has(id));
     }
-    for (const box of document.querySelectorAll(".week-picks")) {
-      const made = data.games.filter((g) => g.week === Number(box.dataset.week) && picks.has(g.id)).length;
-      $("summary small", box).textContent = made ? `${made} picked` : "";
+    for (const tab of document.querySelectorAll("#week-tabs button")) {
+      const games = data.games.filter((g) => g.week === Number(tab.dataset.week));
+      const made = games.filter((g) => picks.has(g.id)).length;
+      tab.lastChild.textContent = made ? `${made} of ${games.length} picked` : `${games.length} game${games.length === 1 ? "" : "s"}`;
+      tab.classList.toggle("has-picks", made > 0);
     }
   }
 }
@@ -347,5 +364,4 @@ async function startLive(data) {
   }, () => draw(view, true)).look();
 }
 
-$("#retry").addEventListener("click", () => location.reload());
 start();
