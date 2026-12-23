@@ -8,7 +8,8 @@
   --display: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
   --text: "Sofia Sans", system-ui, sans-serif;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --side: 20px;
+  --edge: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));   /* clear of a phone's notch */
+  --side: var(--edge);
   color-scheme: dark;
 }
 
@@ -16,10 +17,12 @@
 html { background: var(--green); -webkit-text-size-adjust: 100%; }
 body { margin: 0; color: var(--chalk); font: 17px/1.45 var(--text); }
 h1, h2, h3, p, ul, ol { margin: 0; }
-p { text-wrap: pretty; }
+p, li { text-wrap: pretty; }
+h2, h3 { text-wrap: balance; }
+/* No double-tap zoom, so quick taps on the picks all count. */
+button, summary { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 [hidden] { display: none !important; }
 ul, ol { padding: 0; list-style: none; }
-main { max-width: 520px; margin: 0 auto; }
 
 /* Nothing half-drawn: the page appears once the odds are in. */
 [data-state="loading"] main, [data-state="failed"] main { visibility: hidden; }
@@ -44,13 +47,13 @@ main { max-width: 520px; margin: 0 auto; }
 .hero { height: 86vh; height: 86svh; min-height: 540px; max-height: 780px; --size: min(47vw, 220px); }
 .hero .above { padding: max(20px, env(safe-area-inset-top)) var(--side) 0; }
 .hero .ride { left: var(--side); }
-.hero .label { display: block; padding-bottom: 14px; font-weight: 500; }
+.hero .label { display: block; padding-bottom: 12px; font-weight: 500; }
 .top { display: flex; justify-content: space-between; font-weight: 500; }
 .mark { position: absolute; inset: 0; width: 100%; height: 100%; }
 .mark line { stroke: currentColor; stroke-width: 1.5; opacity: 0.55; }
 
-h1 { margin-top: 26px; max-width: 9.5em; font: 700 clamp(42px, 13vw, 60px)/0.95 var(--display); text-wrap: balance; }
-.since { margin-top: 14px; max-width: 24em; }
+h1 { margin-top: 24px; max-width: 9.5em; font: 700 clamp(42px, 13vw, 60px)/0.95 var(--display); text-wrap: balance; }
+.since { margin-top: 16px; max-width: 24em; }
 
 /* ---------------- This week ---------------- */
 
@@ -58,27 +61,27 @@ h1 { margin-top: 26px; max-width: 9.5em; font: 700 clamp(42px, 13vw, 60px)/0.95 
 h2 { font: 700 44px/1 var(--display); }
 h3 { font: 700 28px/1.05 var(--display); }
 .soft { color: var(--chalk-soft); }
-#our-game { margin-top: 18px; }
+#our-game { margin-top: 20px; }
 #our-game h3 { font-size: 32px; }
 #kickoff { margin-top: 4px; }
 
-.outcomes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0 14px; }
+.outcomes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 20px 0 16px; }
 .outcomes .cut { height: 168px; --size: 88px; }
 .outcomes .face:not(.gold) { background: var(--green-raised); }
-.outcomes .above { padding: 12px 14px 0; font-weight: 500; }
-.outcomes .ride { left: 14px; }
+.outcomes .above { padding: 12px 16px 0; font-weight: 500; }
+.outcomes .ride { left: 16px; }
 
 #so-far, #rooting { margin-top: 40px; }
 #rooting > .soft { margin-top: 4px; }
 #so-far ul, #matter { margin-top: 12px; }
-.game { display: grid; grid-template-columns: 1fr auto; gap: 0 16px; align-items: baseline; padding: 13px 0; border-top: 1px solid var(--line); }
+.game { display: grid; grid-template-columns: 1fr auto; gap: 0 16px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--line); }
 .teams { font-weight: 500; }
 .when { grid-column: 1; color: var(--chalk-soft); font-size: 15px; }
-.worth { font: italic 800 28px/1 var(--display); color: var(--gold); font-variant-numeric: tabular-nums; }
+.worth { white-space: nowrap; font: italic 800 28px/1 var(--display); color: var(--gold); font-variant-numeric: tabular-nums; }
 .quiet { margin-top: 12px; }
 
 details { border-top: 1px solid var(--line); }
-summary { display: flex; justify-content: space-between; align-items: center; min-height: 52px; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+summary { display: flex; justify-content: space-between; align-items: center; min-height: 52px; cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
 summary::after { content: ""; width: 9px; height: 9px; margin-right: 4px; border: solid var(--gold); border-width: 0 2px 2px 0; transform: translateY(-3px) rotate(45deg); transition: transform 180ms var(--ease-out); }
 details[open] summary::after { transform: translateY(2px) rotate(225deg); }
@@ -89,20 +92,20 @@ summary:active span { opacity: 0.6; }
 
 #what-if { margin-top: 64px; }
 /* Stays in view while you tap through the games below it. */
-#strip { position: sticky; top: 0; z-index: 1; height: 127px; border-bottom: 3px solid var(--green); margin: 16px calc(-1 * var(--side)) 0; --size: 92px; }
+#strip { --side: 20px; position: sticky; top: 0; z-index: 1; height: 127px; border-bottom: 3px solid var(--green); margin: 16px calc(-1 * var(--side)) 0; --size: 92px; }
 #strip .face:not(.gold) { background: var(--green-raised); }
 #strip .number { position: absolute; left: var(--side); bottom: 16px; }
-.strip-top { display: flex; justify-content: space-between; padding: 10px var(--side) 0; font-size: 15px; font-weight: 500; }
-#pick-note { margin-top: 14px; min-height: 2.9em; }
-.actions { display: flex; gap: 10px; margin: 12px 0 28px; }
+.strip-top { display: flex; justify-content: space-between; padding: 12px var(--side) 0; font-size: 15px; font-weight: 500; }
+.actions { display: flex; gap: 8px; margin: 16px 0; }
+#pick-note { min-height: 2.9em; margin-bottom: 16px; }
 .actions button { padding: 0 16px; white-space: nowrap; background: none; color: var(--gold); box-shadow: inset 0 0 0 1.5px var(--gold); }
 
-summary small { margin-left: 10px; color: var(--gold); font-size: 15px; font-weight: 400; }
+summary small { margin-left: 8px; color: var(--gold); font-size: 15px; font-weight: 400; }
 .week-picks summary { font-weight: 500; }
-.week-picks[open] { padding-bottom: 14px; }
+.week-picks[open] { padding-bottom: 16px; }
 .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-bottom: 8px; }
 .pair button {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 6px; padding: 14px 16px;
+  display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 14px 16px;
   background: var(--green-raised); color: var(--chalk); text-align: left;
   transition: transform 160ms var(--ease-out), background-color 140ms ease, color 140ms ease;
 }
@@ -112,13 +115,15 @@ summary small { margin-left: 10px; color: var(--gold); font-size: 15px; font-wei
 .pair button[aria-pressed="true"] { background: var(--gold); color: var(--green); }
 .pair button[aria-pressed="true"] small { color: var(--green); }
 .pair.picked button[aria-pressed="false"] { color: var(--chalk-soft); }
+/* Keeps the sticky odds from covering whatever the keyboard lands on. */
+#picks button, #picks summary { scroll-margin-top: 140px; }
 /* The slanted trim would cut off a normal outline, so this one sits inside. */
 .pair button:focus-visible { outline-offset: -5px; }
 .pair button[aria-pressed="true"]:focus-visible { outline-color: var(--green); }
 
 @media (max-width: 359px) {
-  .pair button { padding-inline: 11px; font-size: 15px; }
-  .pair button:last-child { padding-left: 17px; }
+  .pair button { gap: 4px; padding-inline: 12px; font-size: 15px; }
+  .pair button:last-child { padding-left: 16px; }
   .pair small { font-size: 14px; }
 }
 
@@ -126,7 +131,7 @@ summary small { margin-left: 10px; color: var(--gold); font-size: 15px; font-wei
 
 #history, #stats section { margin-top: 64px; }
 #history > .soft, #stats h2 + .soft { margin-top: 8px; }
-#weeks { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; margin-top: 20px; text-align: center; }
+#weeks { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; margin-top: 20px; text-align: center; }
 #weeks li { display: grid; gap: 8px; }
 #weeks .cut { height: 168px; }
 #weeks .face:not(.gold) { background: var(--green-raised); }
@@ -140,37 +145,82 @@ summary small { margin-left: 10px; color: var(--gold); font-size: 15px; font-wei
 
 /* ---------------- Stats ---------------- */
 
-.stat { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 16px; padding: 16px 0 18px; border-top: 1px solid var(--line); }
+.stat { display: grid; grid-template-columns: 1fr auto; align-content: start; align-items: baseline; gap: 0 16px; padding: 16px 0 20px; border-top: 1px solid var(--line); }
 #qb-stats { margin-top: 20px; }
 .stat-name { grid-column: 1 / -1; font-weight: 500; }
-.stat-value { margin-top: 6px; font: 700 60px/0.9 var(--display); font-variant-numeric: tabular-nums; }
+.stat-value { margin-top: 8px; font: 700 60px/0.9 var(--display); font-variant-numeric: tabular-nums; }
 .rank { font: italic 800 60px/0.9 var(--display); color: var(--gold); }
-.stat-note { grid-column: 1 / -1; margin-top: 10px; color: var(--chalk-soft); }
-.small-print { margin-top: 14px; color: var(--chalk-soft); font-size: 15px; }
+.stat-note { grid-column: 1 / -1; margin-top: 12px; color: var(--chalk-soft); }
+.small-print { margin-top: 16px; color: var(--chalk-soft); font-size: 15px; }
 .small-print a { color: inherit; text-underline-offset: 3px; }
 
-.bar { grid-column: 1 / -1; height: 14px; margin-top: 12px; background: var(--green-raised); }
-.bar span { display: block; height: 100%; min-width: 8px; background: var(--gold); clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 100%, 0 100%); }
+.bar { grid-column: 1 / -1; height: 12px; margin-top: 12px; background: var(--green-raised); }
+.bar span { display: block; height: 100%; min-width: 8px; background: var(--gold); clip-path: polygon(0 0, 100% 0, calc(100% - 4px) 100%, 0 100%); }
 
-#team-stats h3 { margin: 28px 0 10px; }
+#team-stats h3 { margin: 28px 0 12px; }
 .team-stat { padding: 12px 0 16px; }
 .team-stat .stat-name { grid-column: 1; }
-.team-stat small { margin-left: 10px; color: var(--chalk-soft); font-size: 17px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.team-stat small { margin-left: 8px; color: var(--chalk-soft); font-size: 17px; font-weight: 400; font-variant-numeric: tabular-nums; }
 .team-stat .rank { font-size: 32px; line-height: 1; }
 .team-stat .bar { height: 8px; margin-top: 8px; }
+/* Only the strengths are gold, so they stand out. */
+.team-stat:not(.top-five) .rank { color: var(--chalk); }
+.team-stat:not(.top-five) .bar span { background: var(--chalk-soft); }
 .team-stat .bar span { clip-path: polygon(0 0, 100% 0, calc(100% - 3px) 100%, 0 100%); }
 
 #honors-list { margin-top: 20px; border-bottom: 1px solid var(--line); }
 #honors-list summary { min-height: 72px; font-weight: 500; }
 #honors-list small { display: block; margin: 0; color: var(--chalk-soft); }
-.facts { padding: 2px 32px 20px 0; }
-.facts li + li { margin-top: 10px; }
+.facts { padding: 4px 32px 20px 0; }
+.facts li + li { margin-top: 12px; }
 
 footer { margin-top: 48px; color: var(--chalk-soft); font-size: 15px; display: grid; gap: 8px; }
 
-button { min-height: 48px; padding: 0 24px; border: 0; background: var(--gold); color: var(--green); font: 500 17px var(--text); cursor: pointer; transition: transform 160ms var(--ease-out); }
+button { min-height: 48px; padding: 0 24px; border: 0; background: var(--gold); color: var(--green); font: 500 17px var(--text); cursor: pointer; transition: transform 160ms var(--ease-out), background-color 140ms ease; }
 button:active { transform: scale(0.97); }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* Only for a mouse. On a phone these would stick after a tap. */
+@media (hover: hover) and (pointer: fine) {
+  .pair button[aria-pressed="false"]:hover { background: var(--line); }
+  .actions button:hover { background: var(--green-raised); }
+  summary:hover span { opacity: 0.8; }
+  .small-print a:hover { color: var(--chalk); }
+}
+
+/* ---------------- Wider screens ---------------- */
+
+/* The Cut fills the window, and everything lines up with a centered column. */
+@media (min-width: 560px) {
+  :root { --side: max(var(--edge), calc(50% - 260px)); }
+  #strip { margin-inline: 0; }
+}
+
+@media (min-width: 960px) {
+  :root { --side: max(40px, var(--edge), calc(50% - 600px)); }
+
+  .hero { max-height: 860px; --size: min(25vw, 40vh, 380px); }
+  .hero .ride { left: auto; right: var(--side); }
+  .hero .label { font-size: 20px; }
+  h1 { max-width: 6.2em; font-size: clamp(64px, 6.6vw, 96px); }
+  .since { font-size: 20px; }
+
+  .rest-of-page { grid-template-columns: minmax(0, 1fr); padding-top: 64px; }
+  .rest-of-page, #stats { display: grid; gap: 88px; }
+  #now, #history, #stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 80px; align-items: start; }
+  #what-if, #history, #stats section, footer { margin-top: 0; }
+  h2 { font-size: 56px; }
+  /* Stays beside the games while you scroll through them. */
+  #this-week { position: sticky; top: 40px; }
+
+  #history h2, #history-note { grid-column: 1 / -1; }
+  #weeks .cut { height: 220px; }
+  #weeks, #moved { margin-top: 28px; }
+
+  #stats section:first-child { grid-column: 1 / -1; }
+  #qb-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+  .stat-value, .rank { font-size: 64px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   summary::after, button, .pair button { transition: none; }

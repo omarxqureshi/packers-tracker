@@ -59,9 +59,13 @@ class Cut {
     const number = this.numbers[0];
     const half = number.offsetHeight / 2;
     const label = this.rides[0].offsetHeight - number.offsetHeight;
-    const above = $(".above", this.box);
+    const left = this.rides[0].offsetLeft;
+    // On a wide screen the number sits beside the headline, so it can go higher.
+    const title = $("h1", this.box);
+    const beside = title && left >= title.offsetLeft + title.offsetWidth;
+    const above = $(beside ? ".top" : ".above", this.box);
     const top = above.offsetTop + above.offsetHeight + label + half + 16;
-    const middle = heightAt(start, number.offsetLeft + number.offsetWidth / 2);
+    const middle = heightAt(start, left + number.offsetWidth / 2);
     const y = Math.max(Math.min(middle, height - half - 18), Math.min(top, height - half - 18));
     for (const ride of this.rides) ride.style.transform = `translateY(${(y - half - label).toFixed(2)}px)`;
   }
@@ -292,7 +296,7 @@ class WhatIf {
     const odds = words.notCertain(answer.odds);
     strip.slide(odds);
     fill("pick-count", picks.size ? `${picks.size} pick${picks.size === 1 ? "" : "s"}` : "No picks yet");
-    $("#pick-note").textContent = words.pickNote(picks.size, answer, rough);
+    $("#pick-note").textContent = words.pickNote(picks.size, answer, rough, rough ? 0 : 1);
     $("#clear").hidden = !picks.size;
 
     for (const button of document.querySelectorAll("#picks button")) {

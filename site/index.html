@@ -6,6 +6,8 @@
 <title>Packers playoff odds</title>
 <meta name="description" content="The Packers' playoff odds, why they moved, and who to root for this week.">
 <meta name="theme-color" content="#0f2f26">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:ital,wght@0,700;1,800&family=Sofia+Sans:wght@400;500&display=swap">
@@ -27,6 +29,7 @@
   </section>
 
   <div class="rest-of-page">
+    <div id="now">
     <section id="this-week" aria-labelledby="week-title">
       <h2 id="week-title">This week</h2>
 
@@ -63,13 +66,15 @@
           <p class="number" data-digits="1">0<small>%</small></p>
         </div>
       </div>
-      <p id="pick-note" class="soft" aria-live="polite"></p>
       <div class="actions">
         <button id="win-out" type="button">Packers win out</button>
         <button id="clear" type="button" hidden>Clear picks</button>
       </div>
+      <p id="pick-note" class="soft" aria-live="polite"></p>
       <div id="picks"></div>
     </section>
+
+    </div>
 
     <section id="history" aria-labelledby="history-title">
       <h2 id="history-title">How the odds have moved</h2>
@@ -91,7 +96,7 @@
 
       <section aria-labelledby="team-title">
         <h2 id="team-title">The team, ranked</h2>
-        <p class="soft">Out of 32 teams, and 1st is always best. A fuller bar means a better rank.</p>
+        <p class="soft">Out of 32 teams, and 1st is always best. Gold marks the top five.</p>
         <div id="team-stats"></div>
       </section>
 

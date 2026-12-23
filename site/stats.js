@@ -27,7 +27,7 @@ function drawTeam(rows) {
   const groups = [...new Set(rows.map((r) => r.group))];
   $("#team-stats").replaceChildren(...groups.flatMap((group) => [
     make("h3", "", group),
-    make("ul", "", ...rows.filter((r) => r.group === group).map((r) => make("li", "stat team-stat",
+    make("ul", "", ...rows.filter((r) => r.group === group).map((r) => make("li", `stat team-stat${r.rank <= 5 ? " top-five" : ""}`,
       make("span", "stat-name", r.label, make("small", "", words.statValue(r, r.label === "Turnover margin"))),
       make("span", "rank", words.rankText(r)),
       bar((33 - r.rank) / 32)))),

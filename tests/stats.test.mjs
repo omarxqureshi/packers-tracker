@@ -44,6 +44,15 @@ test("the history shows past weeks, now, and weeks to come", () => {
   assert.deepEqual(labels({ throughWeek: 18, history: [{ week: 17, odds: 0.4 }, { week: 18, odds: 1 }] }), ["Week 17", "Week 18"]);
 });
 
+test("the pick note says the odds in words", () => {
+  const note = (picks, odds, extra = {}, rough = false) => words.pickNote(picks, { odds, skipped: 0, ...extra }, rough, rough ? 0 : 1);
+  assert.equal(note(0, 0.171), "Tap a winner to see how the odds change.");
+  assert.equal(note(1, 0.349), "The Packers get in 34.9% of the time when your pick comes true.");
+  assert.equal(note(3, 0), "The Packers get in less than 1% of the time when your 3 picks come true.");
+  assert.equal(note(12, 0.612, {}, true), "Rough estimate. The Packers get in 61% of the time when your 12 picks come true.");
+  assert.match(note(25, 1, { skipped: 9 }, true), /only the ones that matter most/);
+});
+
 test("negative numbers use a real minus sign", () => {
   assert.equal(words.statValue({ value: -3, digits: 0 }, true), "−3");
   assert.equal(words.statValue({ value: 7, digits: 0 }, true), "+7");

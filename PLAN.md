@@ -83,6 +83,7 @@ ESPN's feed is unofficial. It could change without warning.
 | `site/live.js` | Follows games in progress |
 | `site/stats.js` | Draws the Love, team and honors sections |
 | `site/dom.js` | Small helpers for building the page |
+| `site/icon.svg`, `site/icon.png` | The icon for the browser tab and your phone's home screen |
 | `tests/` | Checks on the page |
 | `site/data/` | What the scheduled job writes for the page to read |
 | `.github/workflows/refresh.yml` | Tells GitHub when to run the job and publish |

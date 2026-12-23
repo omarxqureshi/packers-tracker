@@ -125,14 +125,14 @@ export function scoreLine(game, data) {
 }
 
 // Explains the "what if" number in a sentence.
-export function pickNote(picks, count, rough) {
+export function pickNote(picks, count, rough, digits) {
   if (!picks) return "Tap a winner to see how the odds change.";
   const made = picks === 1 ? "1 pick" : `${picks} picks`;
   if (count.skipped) {
     return `Rough estimate. Almost no simulated season matches all ${made}, so this counts only the ones that matter most.`;
   }
-  const start = rough ? "Rough estimate. " : "";
-  return `${start}That’s how often the Packers get in when your ${picks === 1 ? "pick comes" : `${made} come`} true.`;
+  const share = `${bigNumber(notCertain(count.odds), digits)}%`.replace("<", "less than ").replace(">", "more than ");
+  return `${rough ? "Rough estimate. " : ""}The Packers get in ${share} of the time when your ${picks === 1 ? "pick comes" : `${made} come`} true.`;
 }
 
 export function gameTime(date, style = "short", zone) {
