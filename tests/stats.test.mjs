@@ -10,11 +10,15 @@ test("ranks read properly", () => {
 });
 
 test("career notes fit the numbers", () => {
-  const note = (value, best, average = false) => words.careerNote({ value, best, average });
+  const note = (value, best, kind = "total", extra = {}) => words.careerNote({ value, best, kind, ...extra });
   assert.equal(note(3877, { value: 4159, season: 2023 }), "282 short of a career high (4,159 in 2023).");
   assert.equal(note(8, { value: 8, season: 2024 }), "Matches a career high from 2024.");
   assert.equal(note(1188, { value: 620, season: 2024 }), "A career high. The old one was 620, in 2024.");
-  assert.equal(note(70.7, { value: 72.7, season: 2025 }, true), "Career best is 72.7, in 2025.");
+  assert.equal(note(70.7, { value: 72.7, season: 2025 }, "average", { digits: 1 }), "Career best is 72.7, in 2025.");
+  assert.equal(note(63.6, { value: 66.3, season: 2025 }, "average", { digits: 1, unit: "%" }), "Career best is 66.3%, in 2025.");
+  assert.equal(note(8.1, { value: 8, season: 2024 }, "average", { digits: 1 }), "His best yet. The old one was 8.0, in 2024.");
+  assert.equal(note(3, { value: 6, season: 2025 }, "fewest"), "Career best is 6, in 2025.");
+  assert.equal(note(3, null, "fewest"), "");
   assert.equal(note(8, null), "None before this season.");
   assert.equal(note(12.5, { value: 14, season: 2023 }), "1.5 short of a career high (14 in 2023).");
 });
@@ -23,6 +27,8 @@ test("pace counts only games still to play", () => {
   assert.equal(words.paceNote({ value: 3877 }, 14, 14), "On pace for 4,708.");
   assert.equal(words.paceNote({ value: 2000 }, 10, 14), "On pace for 2,600.");
   assert.equal(words.paceNote({ value: 4700 }, 17, 17), "");
+  assert.equal(words.paceNote({ value: 63.6, kind: "average" }, 14, 14), "");
+  assert.equal(words.paceNote({ value: 10, kind: "fewest" }, 14, 14), "On pace for 12.");
 });
 
 test("each player's one line picks the most telling fact", () => {

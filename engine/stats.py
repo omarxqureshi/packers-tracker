@@ -16,9 +16,17 @@ CAREER = WEB + "/athletes/{id}/stats"
 # The NFL only ranks passers on averages if they throw this often.
 ATTEMPTS_PER_GAME = 14
 
-# name on the page, ESPN's name, is it an average, decimal places
-PASSING = [("Passing yards", "passingYards", False, 0), ("Touchdown passes", "passingTouchdowns", False, 0),
-           ("QBR", "adjQBR", True, 1), ("Passer rating", "QBRating", True, 1)]
+# name on the page, ESPN's category and name (several names get added up), kind, decimal places, unit
+# A "total" is ranked among all quarterbacks. An "average", or a stat where "fewest" is
+# best, is ranked only among those who throw often, or a backup with one throw could lead.
+PASSING = [("Passing yards", "passing", ("passingYards",), "total", 0, ""),
+           ("Total touchdowns", "scoring", ("passingTouchdowns", "rushingTouchdowns", "receivingTouchdowns"), "total", 0, ""),
+           ("Touchdown passes", "passing", ("passingTouchdowns",), "total", 0, ""),
+           ("Interceptions", "passing", ("interceptions",), "fewest", 0, ""),
+           ("Completion %", "passing", ("completionPct",), "average", 1, "%"),
+           ("Yards per attempt", "passing", ("yardsPerPassAttempt",), "average", 1, ""),
+           ("QBR", "passing", ("adjQBR",), "average", 1, ""),
+           ("Passer rating", "passing", ("QBRating",), "average", 1, "")]
 
 # group, name on the page, whose numbers, ESPN's category and name, is more better, decimal places
 TEAM = [("Offense", "Points a game", "Own", "passing", "totalPointsPerGame", True, 1),
@@ -50,18 +58,30 @@ def columns(page, category):
     return next(c["names"] for c in page["categories"] if c["name"] == category)
 
 
-def best_before(career, category, name, season, enough=lambda row: True):
-    """A player's best earlier season, or None if there isn't one."""
+def add_up(row, names):
+    return sum(row.get(name) or 0 for name in names)
+
+
+def best_before(career, category, names, season, seasons=None, fewest=False):
+    """A player's best earlier season, or None if there isn't one. `seasons` limits which count."""
+    names = (names,) if isinstance(names, str) else names
     table = next((c for c in career["categories"] if c["name"] == category), None)
     found = []
     for row in table["statistics"] if table else []:
-        row = {"season": row["season"]["year"], **dict(zip(table["names"], map(number, row["stats"])))}
-        if row["season"] < season and row.get(name) and enough(row):
-            found.append((row[name], row["season"]))
+        year, value = row["season"]["year"], add_up(dict(zip(table["names"], map(number, row["stats"]))), names)
+        if year < season and (value or fewest) and (seasons is None or year in seasons):
+            found.append((value, year))
     if not found:
         return None
-    value, year = max(found)
+    value, year = min(found) if fewest else max(found)
     return {"value": value, "season": year}
+
+
+def full_seasons(career):
+    """The seasons a quarterback threw enough for his averages to count."""
+    table = next((c for c in career["categories"] if c["name"] == "passing"), None)
+    rows = [(r["season"]["year"], dict(zip(table["names"], map(number, r["stats"])))) for r in table["statistics"]] if table else []
+    return {year for year, row in rows if (row["passingAttempts"] or 0) >= ATTEMPTS_PER_GAME * 17}
 
 
 def this_season(career, category, season):
@@ -86,11 +106,14 @@ def team_numbers(page):
 
 
 def quarterback(who, page, career, teams, season):
-    names = columns(page, "passing")
     passers = {}
     for a in page["athletes"]:
-        values = next(c["values"] for c in a["categories"] if c["name"] == "passing")
-        passers[a["athlete"]["id"]] = {"team": a["athlete"].get("teamShortName"), **dict(zip(names, values))}
+        if a["athlete"]["position"]["abbreviation"] != "QB":
+            continue
+        passers[a["athlete"]["id"]] = him = {"team": a["athlete"].get("teamShortName")}
+        for c in a["categories"]:
+            if c["name"] in ("passing", "rushing", "receiving"):
+                him.update(zip(columns(page, c["name"]), c["values"]))
     most_games = max(t["Own", "general", "gamesPlayed"] for t in teams.values())
 
     def regular(p):
@@ -100,14 +123,14 @@ def quarterback(who, page, career, teams, season):
     him = passers[who["id"]]
     regulars = [p for p in passers.values() if regular(p)]
     stats = []
-    for label, name, average, digits in PASSING:
-        if average and not regular(him):
+    for label, category, names, kind, digits, unit in PASSING:
+        total = kind == "total"
+        if not total and not regular(him):
             continue
-        group = regulars if average else passers.values()
-        best = best_before(career, "passing", name, season,
-                           (lambda row: row["passingAttempts"] >= ATTEMPTS_PER_GAME * 17) if average else lambda row: True)
-        stats.append({"label": label, "value": round(him[name], digits), "digits": digits,
-                      **place(him[name], [p[name] or 0 for p in group]), "best": best, "average": average})
+        value, fewest = add_up(him, names), kind == "fewest"
+        stats.append({"label": label, "value": round(value, digits), "digits": digits, "unit": unit, "kind": kind,
+                      **place(value, [add_up(p, names) for p in (passers.values() if total else regulars)], not fewest),
+                      "best": best_before(career, category, names, season, None if total else full_seasons(career), fewest)})
     return {"name": who["name"], "games": int(this_season(career, "passing", season)["gamesPlayed"]),
             "regulars": len(regulars), "stats": stats}
 

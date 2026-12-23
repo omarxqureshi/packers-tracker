@@ -40,8 +40,19 @@ class Careers(unittest.TestCase):
         self.assertIsNone(stats.best_before(self.love, "passing", "passingYards", 2022))
 
     def test_a_few_throws_cant_be_a_career_best_average(self):
-        best = stats.best_before(self.love, "passing", "QBRating", 2026, lambda row: row["passingAttempts"] >= 238)
+        best = stats.best_before(self.love, "passing", "QBRating", 2026, stats.full_seasons(self.love))
         self.assertEqual(best, {"value": 96.1, "season": 2023})
+
+    def test_fewest_interceptions(self):
+        picks = career("passing", ["gamesPlayed", "passingAttempts", "interceptions"],
+                       (2022, "4", "21", "0"), (2023, "17", "579", "11"), (2025, "15", "439", "6"), (2026, "14", "494", "3"))
+        self.assertEqual(stats.best_before(picks, "passing", "interceptions", 2026, stats.full_seasons(picks), fewest=True),
+                         {"value": 6, "season": 2025})
+
+    def test_total_touchdowns_add_up(self):
+        scores = career("scoring", ["passingTouchdowns", "rushingTouchdowns", "receivingTouchdowns"],
+                        (2023, "32", "4", "0"), (2024, "34", "1", "0"), (2026, "29", "4", "0"))
+        self.assertEqual(stats.best_before(scores, "scoring", tuple(scores["categories"][0]["names"]), 2026), {"value": 36, "season": 2023})
 
     def test_traded_player_uses_the_full_row(self):
         traded = career("defensive", ["gamesPlayed", "sacks"], (2026, "5", "2"), (2026, "14", "9"), (2026, "9", "7"))
@@ -49,6 +60,28 @@ class Careers(unittest.TestCase):
 
     def test_no_games_yet(self):
         self.assertIsNone(stats.this_season(self.love, "defensive", 2026))
+
+
+class Quarterback(unittest.TestCase):
+    def test_who_he_is_ranked_against(self):
+        names = [("passing", ["passingAttempts", "interceptions", "passingTouchdowns", "passingYards", "completionPct", "yardsPerPassAttempt", "adjQBR", "QBRating"]),
+                 ("rushing", ["rushingTouchdowns"]), ("receiving", ["receivingTouchdowns"])]
+
+        def player(id, position, attempts, picks, thrown, run, pct):
+            return {"athlete": {"id": id, "teamShortName": "GB", "position": {"abbreviation": position}}, "categories": [
+                {"name": "passing", "values": [attempts, picks, thrown, 3000, pct, 7, 60, 90]},
+                {"name": "rushing", "values": [run]}, {"name": "receiving", "values": [None]}]}
+
+        page = {"categories": [{"name": n, "names": c} for n, c in names], "athletes": [
+            player("love", "QB", 494, 10, 29, 4, 63.6), player("runner", "QB", 400, 12, 25, 9, 60),
+            player("backup", "QB", 3, 0, 1, 0, 100), player("back", "RB", 1, 0, 1, 40, 100)]}
+        love = career("passing", ["gamesPlayed", "passingAttempts"], (2026, "14", "494"))
+        result = stats.quarterback({"id": "love", "name": "Love"}, page, love, {"GB": {("Own", "general", "gamesPlayed"): 14}}, 2026)
+        found = {s["label"]: (s["value"], s["rank"]) for s in result["stats"]}
+        self.assertEqual(found["Total touchdowns"], (33, 2))       # the running back doesn't count
+        self.assertEqual(found["Touchdown passes"], (29, 1))
+        self.assertEqual(found["Interceptions"], (10, 1))          # nor does the backup's zero
+        self.assertEqual(found["Completion %"], (63.6, 1))
 
 
 class HandEditedFile(unittest.TestCase):

@@ -169,22 +169,26 @@ const count = (value, digits = 0) =>
   value.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits || 1 });
 
 export const statValue = (stat, signed = false) =>
-  `${signed && stat.value > 0 ? "+" : ""}${count(stat.value, stat.digits)}`.replace("-", "−");
+  `${signed && stat.value > 0 ? "+" : ""}${count(stat.value, stat.digits)}${stat.unit ?? ""}`.replace("-", "−");
 
 export const rankText = ({ rank, tied }) => `${tied ? "Tied " : ""}${ordinal(rank)}`;
 
-export function careerNote({ value, best, average }) {
-  if (!best) return average ? "" : "None before this season.";
-  if (average) return `Career best is ${count(best.value, 1)}, in ${best.season}.`;
+export function careerNote({ value, best, kind = "total", digits = 0, unit = "" }) {
+  if (!best) return kind === "total" ? "None before this season." : "";
+  if (kind !== "total") {
+    const old = `${count(best.value, digits)}${unit}`;
+    // Fewer interceptions only counts as a career best once the season is over.
+    return kind === "average" && value > best.value ? `His best yet. The old one was ${old}, in ${best.season}.` : `Career best is ${old}, in ${best.season}.`;
+  }
   if (value > best.value) return `A career high. The old one was ${count(best.value)}, in ${best.season}.`;
   if (value === best.value) return `Matches a career high from ${best.season}.`;
   return `${count(best.value - value)} short of a career high (${count(best.value)} in ${best.season}).`;
 }
 
 // Where a total ends up if every remaining game goes like the average so far.
-export function paceNote({ value, average }, played, teamGames) {
+export function paceNote({ value, kind }, played, teamGames) {
   const left = 17 - teamGames;
-  return average || !left || !played ? "" : `On pace for ${count(Math.round(value + (value / played) * left))}.`;
+  return kind === "average" || !left || !played ? "" : `On pace for ${count(Math.round(value + (value / played) * left))}.`;
 }
 
 const day = (date) => new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" });

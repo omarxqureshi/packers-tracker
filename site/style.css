@@ -161,7 +161,14 @@ summary:active span { opacity: 0.6; }
 /* ---------------- Stats ---------------- */
 
 .stat { display: grid; grid-template-columns: 1fr auto; align-content: start; align-items: baseline; gap: 0 16px; padding: 16px 0 20px; border-top: 1px solid var(--line); }
-#qb-stats { margin-top: 20px; }
+/* Two across on a phone. A long rank drops below its number if they don't fit. */
+#qb-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; margin-top: 20px; }
+#qb-stats .stat { display: flex; flex-wrap: wrap; justify-content: space-between; align-content: start; gap: 0 8px; }
+#qb-stats :is(.stat-name, .bar, .stat-note) { width: 100%; }
+#qb-stats .stat-value { font-size: 46px; }
+#qb-stats .rank { font-size: 28px; }
+#qb-stats .stat-note { font-size: 15px; }
+@media (max-width: 359px) { #qb-stats { grid-template-columns: minmax(0, 1fr); } }
 .stat-name { grid-column: 1 / -1; font-weight: 500; }
 .stat-value { margin-top: 8px; font: 700 60px/0.9 var(--display); font-variant-numeric: tabular-nums; }
 .rank { font: italic 800 60px/0.9 var(--display); color: var(--gold); }
@@ -179,7 +186,7 @@ summary:active span { opacity: 0.6; }
 .team-stat .rank { font-size: 32px; line-height: 1; }
 .team-stat .bar { height: 8px; margin-top: 8px; }
 /* Only the strengths are gold, so they stand out. */
-.team-stat:not(.top-five) .rank { color: var(--chalk); }
+.stat:not(.top-five) .rank { color: var(--chalk); }
 .team-stat:not(.top-five) .bar span { background: var(--chalk-soft); }
 .team-stat .bar span { clip-path: polygon(0 0, 100% 0, calc(100% - 3px) 100%, 0 100%); }
 
@@ -254,8 +261,10 @@ button:active { transform: scale(0.97); }
   #weeks, #moved { margin-top: 28px; }
 
   #stats section:first-child { grid-column: 1 / -1; }
-  #qb-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
-  .stat-value, .rank { font-size: 64px; }
+  #qb-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 32px; }
+  #qb-stats .stat-value { font-size: min(5vw, 64px); }
+  #qb-stats .rank { font-size: min(3.4vw, 44px); }
+  #qb-stats .stat-note { font-size: 17px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

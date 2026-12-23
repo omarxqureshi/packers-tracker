@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T00:57:32Z",
+ "updated": "2026-12-23T01:46:20Z",
  "season": 2026,
  "games": 14,
  "quarterback": {
@@ -11,49 +11,105 @@
     "label": "Passing yards",
     "value": 3877.0,
     "digits": 0,
+    "unit": "",
+    "kind": "total",
     "rank": 3,
     "tied": false,
     "best": {
      "value": 4159.0,
      "season": 2023
-    },
-    "average": false
+    }
+   },
+   {
+    "label": "Total touchdowns",
+    "value": 33.0,
+    "digits": 0,
+    "unit": "",
+    "kind": "total",
+    "rank": 5,
+    "tied": false,
+    "best": {
+     "value": 36.0,
+     "season": 2023
+    }
    },
    {
     "label": "Touchdown passes",
     "value": 29.0,
     "digits": 0,
+    "unit": "",
+    "kind": "total",
     "rank": 4,
     "tied": false,
     "best": {
      "value": 32.0,
      "season": 2023
-    },
-    "average": false
+    }
+   },
+   {
+    "label": "Interceptions",
+    "value": 10.0,
+    "digits": 0,
+    "unit": "",
+    "kind": "fewest",
+    "rank": 18,
+    "tied": true,
+    "best": {
+     "value": 6.0,
+     "season": 2025
+    }
+   },
+   {
+    "label": "Completion %",
+    "value": 63.6,
+    "digits": 1,
+    "unit": "%",
+    "kind": "average",
+    "rank": 18,
+    "tied": false,
+    "best": {
+     "value": 66.3,
+     "season": 2025
+    }
+   },
+   {
+    "label": "Yards per attempt",
+    "value": 7.8,
+    "digits": 1,
+    "unit": "",
+    "kind": "average",
+    "rank": 7,
+    "tied": false,
+    "best": {
+     "value": 8.0,
+     "season": 2024
+    }
    },
    {
     "label": "QBR",
     "value": 70.7,
     "digits": 1,
+    "unit": "",
+    "kind": "average",
     "rank": 7,
     "tied": false,
     "best": {
      "value": 72.7,
      "season": 2025
-    },
-    "average": true
+    }
    },
    {
     "label": "Passer rating",
     "value": 98.9,
     "digits": 1,
+    "unit": "",
+    "kind": "average",
     "rank": 8,
     "tied": false,
     "best": {
      "value": 101.2,
      "season": 2025
-    },
-    "average": true
+    }
    }
   ]
  },

@@ -13,14 +13,14 @@ function bar(share) {
 
 function drawQuarterback(qb, games) {
   $("#qb-title").textContent = qb.name;
-  $("#qb-stats").replaceChildren(...qb.stats.map((s) => make("li", "stat",
+  $("#qb-stats").replaceChildren(...qb.stats.map((s) => make("li", `stat${s.rank <= 5 ? " top-five" : ""}`,
     make("span", "stat-name", s.label),
     make("span", "stat-value", words.statValue(s)),
     make("span", "rank", words.rankText(s)),
-    ...(!s.average && s.best ? [bar(s.value / s.best.value)] : []),
+    ...(s.kind === "total" && s.best ? [bar(s.value / s.best.value)] : []),
     make("p", "stat-note", [words.careerNote(s), words.paceNote(s, qb.games, games)].filter(Boolean).join(" ")))));
   $("#qb-note").textContent =
-    `Bars show progress toward a career high. QBR and passer rating are ranked among the ${qb.regulars} quarterbacks who throw often enough to qualify.`;
+    `Gold ranks are in the top five. Bars show progress toward a career high. Interceptions and averages are ranked among the ${qb.regulars} quarterbacks who throw often enough to qualify, and fewer interceptions ranks higher.`;
 }
 
 function drawTeam(rows) {
