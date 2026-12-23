@@ -1,0 +1,62 @@
+# Tells GitHub when to update the odds and publish the page.
+name: Refresh and publish
+
+on:
+  schedule:
+    # Times are UTC, and GitHub may start a few minutes late.
+    # Only September to January, when there are games.
+    - cron: "17 9 * 1,9-12 *"            # every day, about 4 AM Eastern
+    - cron: "47 1,22 * 1,9-12 0,1,5,6"   # Friday to Monday, between games
+  workflow_dispatch:                     # the "Run workflow" button
+  push:
+    branches: [main]                     # any change to the code
+
+# One run at a time, so two runs can't save over each other.
+concurrency:
+  group: refresh-and-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # save the new odds
+  pages: write      # publish the page
+  id-token: write   # prove to GitHub Pages that this is us
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Run the checks
+        run: |
+          python3 -m unittest discover engine/tests
+          node --test
+
+      # A code change publishes the odds already saved. Only the timer and the
+      # button fetch new ones.
+      - name: Update the odds
+        if: github.event_name != 'push'
+        run: python3 engine/refresh.py
+
+      - name: Save the new odds
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add season site/data
+          git diff --cached --quiet || git commit -m "Update odds"
+          git pull --rebase
+          git push
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: publish
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Packers playoff odds</title>
+<meta name="description" content="The Packers' playoff odds, why they moved, and who to root for this week.">
+<meta name="theme-color" content="#0f2f26">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:ital,wght@0,700;1,800&family=Sofia+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body data-state="loading">
+<main>
+  <section id="cut" class="cut hero" aria-label="Playoff odds">
+    <div class="face">
+      <svg class="mark" aria-hidden="true"><line x1="0"/></svg>
+      <div class="above">
+        <p class="top"><span>Packers <span class="record"></span></span><span class="week"></span></p>
+        <h1 class="headline"></h1>
+        <p class="since"></p>
+      </div>
+      <p class="ride"><span class="label">Chance to make the playoffs</span><span class="number" data-digits="1">0<small>%</small></span></p>
+    </div>
+  </section>
+
+  <div class="rest-of-page">
+    <section id="this-week" aria-labelledby="week-title">
+      <h2 id="week-title">This week</h2>
+
+      <div id="our-game">
+        <h3 id="matchup"></h3>
+        <p id="kickoff" class="soft"></p>
+        <div class="outcomes">
+          <div id="if-win" class="cut"><div class="face"><p class="above">If they win</p><p class="ride"><span class="number" data-digits="0">0<small>%</small></span></p></div></div>
+          <div id="if-lose" class="cut"><div class="face"><p class="above">If they lose</p><p class="ride"><span class="number" data-digits="0">0<small>%</small></span></p></div></div>
+        </div>
+        <p id="our-chance" class="soft"></p>
+      </div>
+
+      <div id="so-far" hidden>
+        <h3>What’s happened so far</h3>
+        <ul></ul>
+      </div>
+
+      <div id="rooting">
+        <h3>Who else to root for</h3>
+        <p class="soft">How far each result swings the Packers’ odds.</p>
+        <ul id="matter"></ul>
+        <p id="nothing" class="quiet" hidden>No other game this week is worth a full point.</p>
+        <details id="rest"><summary><span></span></summary><ul></ul></details>
+      </div>
+    </section>
+
+    <section id="what-if" aria-labelledby="what-if-title" hidden>
+      <h2 id="what-if-title">What if</h2>
+      <div id="strip" class="cut">
+        <div class="face">
+          <svg class="mark" aria-hidden="true"><line x1="0"/></svg>
+          <p class="strip-top"><span>Odds with your picks</span><span class="pick-count"></span></p>
+          <p class="number" data-digits="1">0<small>%</small></p>
+        </div>
+      </div>
+      <p id="pick-note" class="soft" aria-live="polite"></p>
+      <div class="actions">
+        <button id="win-out" type="button">Packers win out</button>
+        <button id="clear" type="button" hidden>Clear picks</button>
+      </div>
+      <div id="picks"></div>
+    </section>
+
+    <footer>
+      <p id="updated"></p>
+      <p id="trouble" hidden></p>
+      <p id="method"></p>
+      <p id="source-note"></p>
+    </footer>
+  </div>
+</main>
+<div class="failed" role="alert">
+  <p>The odds didn’t load.</p>
+  <button id="retry" type="button">Try again</button>
+</div>
+<noscript><p class="no-script">This page needs JavaScript to show the odds.</p></noscript>
+</body>
+</html>

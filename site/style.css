@@ -1,0 +1,133 @@
+:root {
+  --green: #0f2f26;
+  --green-raised: #1a4739;
+  --line: #2f5a4b;
+  --gold: #ffb81c;
+  --chalk: #f3efe2;
+  --chalk-soft: #b9cbc2;
+  --display: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
+  --text: "Sofia Sans", system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --side: 20px;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--green); -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--chalk); font: 17px/1.45 var(--text); }
+h1, h2, h3, p, ul { margin: 0; }
+p { text-wrap: pretty; }
+[hidden] { display: none !important; }
+ul { padding: 0; list-style: none; }
+main { max-width: 520px; margin: 0 auto; }
+
+/* Nothing half-drawn: the page appears once the odds are in. */
+[data-state="loading"] main, [data-state="failed"] main { visibility: hidden; }
+.failed { display: none; }
+[data-state="failed"] .failed { display: grid; gap: 16px; justify-items: center; position: fixed; inset: 0; place-content: center; }
+.no-script { position: fixed; inset: 0; display: grid; place-content: center; padding: var(--side); }
+
+/* ---------------- The Cut ---------------- */
+
+.cut { position: relative; overflow: hidden; }
+.face { position: absolute; inset: 0; background: var(--green); }
+.face.gold { background: var(--gold); color: var(--green); }
+.ride { position: absolute; top: 0; left: 0; will-change: transform; }
+.number {
+  display: block; width: max-content; white-space: nowrap;
+  font: italic 800 var(--size)/0.74 var(--display);
+  letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--gold);
+}
+.number small { font-size: 0.45em; letter-spacing: 0; }
+.gold .number { color: var(--green); }
+
+.hero { height: 86vh; height: 86svh; min-height: 540px; max-height: 780px; --size: min(47vw, 220px); }
+.hero .above { padding: max(20px, env(safe-area-inset-top)) var(--side) 0; }
+.hero .ride { left: var(--side); }
+.hero .label { display: block; padding-bottom: 14px; font-weight: 500; }
+.top { display: flex; justify-content: space-between; font-weight: 500; }
+.mark { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mark line { stroke: currentColor; stroke-width: 1.5; opacity: 0.55; }
+
+h1 { margin-top: 26px; max-width: 9.5em; font: 700 clamp(42px, 13vw, 60px)/0.95 var(--display); text-wrap: balance; }
+.since { margin-top: 14px; max-width: 24em; }
+
+/* ---------------- This week ---------------- */
+
+.rest-of-page { padding: 36px var(--side) max(36px, env(safe-area-inset-bottom)); }
+h2 { font: 700 44px/1 var(--display); }
+h3 { font: 700 28px/1.05 var(--display); }
+.soft { color: var(--chalk-soft); }
+#our-game { margin-top: 18px; }
+#our-game h3 { font-size: 32px; }
+#kickoff { margin-top: 4px; }
+
+.outcomes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0 14px; }
+.outcomes .cut { height: 168px; --size: 88px; }
+.outcomes .face:not(.gold) { background: var(--green-raised); }
+.outcomes .above { padding: 12px 14px 0; font-weight: 500; }
+.outcomes .ride { left: 14px; }
+
+#so-far, #rooting { margin-top: 40px; }
+#rooting > .soft { margin-top: 4px; }
+#so-far ul, #matter { margin-top: 12px; }
+.game { display: grid; grid-template-columns: 1fr auto; gap: 0 16px; align-items: baseline; padding: 13px 0; border-top: 1px solid var(--line); }
+.teams { font-weight: 500; }
+.when { grid-column: 1; color: var(--chalk-soft); font-size: 15px; }
+.worth { font: italic 800 28px/1 var(--display); color: var(--gold); font-variant-numeric: tabular-nums; }
+.quiet { margin-top: 12px; }
+
+details { border-top: 1px solid var(--line); }
+summary { display: flex; justify-content: space-between; align-items: center; min-height: 52px; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; width: 9px; height: 9px; margin-right: 4px; border: solid var(--gold); border-width: 0 2px 2px 0; transform: translateY(-3px) rotate(45deg); transition: transform 180ms var(--ease-out); }
+details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+summary span { transition: opacity 120ms ease; }
+summary:active span { opacity: 0.6; }
+
+/* ---------------- What if ---------------- */
+
+#what-if { margin-top: 64px; }
+/* Stays in view while you tap through the games below it. */
+#strip { position: sticky; top: 0; z-index: 1; height: 127px; border-bottom: 3px solid var(--green); margin: 16px calc(-1 * var(--side)) 0; --size: 92px; }
+#strip .face:not(.gold) { background: var(--green-raised); }
+#strip .number { position: absolute; left: var(--side); bottom: 16px; }
+.strip-top { display: flex; justify-content: space-between; padding: 10px var(--side) 0; font-size: 15px; font-weight: 500; }
+#pick-note { margin-top: 14px; min-height: 2.9em; }
+.actions { display: flex; gap: 10px; margin: 12px 0 28px; }
+.actions button { padding: 0 16px; white-space: nowrap; background: none; color: var(--gold); box-shadow: inset 0 0 0 1.5px var(--gold); }
+
+summary small { margin-left: 10px; color: var(--gold); font-size: 15px; font-weight: 400; }
+.week-picks summary { font-weight: 500; }
+.week-picks[open] { padding-bottom: 14px; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-bottom: 8px; }
+.pair button {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 6px; padding: 14px 16px;
+  background: var(--green-raised); color: var(--chalk); text-align: left;
+  transition: transform 160ms var(--ease-out), background-color 140ms ease, color 140ms ease;
+}
+.pair button:first-child { margin-right: -3px; clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%); transform-origin: right; }
+.pair button:last-child { margin-left: -3px; padding-left: 20px; clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%); transform-origin: left; }
+.pair small { color: var(--chalk-soft); font-size: 15px; font-variant-numeric: tabular-nums; transition: color 140ms ease; }
+.pair button[aria-pressed="true"] { background: var(--gold); color: var(--green); }
+.pair button[aria-pressed="true"] small { color: var(--green); }
+.pair.picked button[aria-pressed="false"] { color: var(--chalk-soft); }
+/* The slanted trim would cut off a normal outline, so this one sits inside. */
+.pair button:focus-visible { outline-offset: -5px; }
+.pair button[aria-pressed="true"]:focus-visible { outline-color: var(--green); }
+
+@media (max-width: 359px) {
+  .pair button { padding-inline: 11px; font-size: 15px; }
+  .pair button:last-child { padding-left: 17px; }
+  .pair small { font-size: 14px; }
+}
+
+footer { margin-top: 48px; color: var(--chalk-soft); font-size: 15px; display: grid; gap: 8px; }
+
+button { min-height: 48px; padding: 0 24px; border: 0; background: var(--gold); color: var(--green); font: 500 17px var(--text); cursor: pointer; transition: transform 160ms var(--ease-out); }
+button:active { transform: scale(0.97); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  summary::after, button, .pair button { transition: none; }
+}

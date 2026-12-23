@@ -1,0 +1,34 @@
+[
+ {
+  "week": 14,
+  "odds": 0.187,
+  "source": "original simulator"
+ },
+ {
+  "week": 15,
+  "odds": 0.1712,
+  "source": "this engine",
+  "moves": [
+   {
+    "winner": "DET",
+    "loser": "MIN",
+    "change": -0.0232
+   },
+   {
+    "winner": "GB",
+    "loser": "MIA",
+    "change": 0.0182
+   },
+   {
+    "winner": "LAR",
+    "loser": "DAL",
+    "change": -0.0178
+   },
+   {
+    "winner": "SEA",
+    "loser": "PHI",
+    "change": -0.0146
+   }
+  ]
+ }
+]

@@ -1,0 +1,23 @@
+{
+  "season": 2026,
+  "team": "GB",
+  "weeks": 18,
+  "gamesExpected": 272,
+  "conference": "NFC",
+  "playoffSpots": 7,
+  "divisions": {
+    "NFC": {
+      "North": ["CHI", "DET", "GB", "MIN"],
+      "East": ["DAL", "NYG", "PHI", "WSH"],
+      "South": ["ATL", "CAR", "NO", "TB"],
+      "West": ["ARI", "LAR", "SEA", "SF"]
+    },
+    "AFC": {
+      "North": ["BAL", "CIN", "CLE", "PIT"],
+      "East": ["BUF", "MIA", "NE", "NYJ"],
+      "South": ["HOU", "IND", "JAX", "TEN"],
+      "West": ["DEN", "KC", "LAC", "LV"]
+    }
+  },
+  "whatIfTeams": ["CAR", "CHI", "DAL", "DET", "GB", "LAR", "MIN", "NYG", "PHI", "SEA", "SF", "TB", "WSH"]
+}
