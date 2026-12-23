@@ -64,6 +64,13 @@ test("the rooting guide keeps only games worth a point", () => {
   assert.equal(rest.length, 1);
 });
 
+test("games that barely matter are listed by kickoff", () => {
+  const at = (home, away, swing, date) => ({ ...game(home, away, 0.17, 0.17 + swing), date });
+  const { rest } = words.rootingGuide(page({ games: [at("KC", "SF", 0.008, "2026-12-27T21:25Z"), at("SEA", "LAR", 0.007, null),
+    at("ATL", "TB", 0.006, "2026-12-27T18:00Z"), at("PHI", "HOU", 0.001, "2026-12-25T01:15Z")] }));
+  assert.deepEqual(rest.map((g) => g.home), ["PHI", "ATL", "KC", "SEA"]);
+});
+
 test("tiny and huge chances aren't rounded to 0% or 100%", () => {
   assert.deepEqual([0, 1].map((s) => words.bigNumber(words.notCertain(s), 1)), ["<1", ">99"]);
   assert.equal(words.percent(0.002), "under 1%");

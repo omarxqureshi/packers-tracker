@@ -112,7 +112,12 @@ export function rootingGuide(data) {
       };
     })
     .sort((a, b) => b.worth - a.worth);
-  return { matter: others.filter((g) => g.worth >= 0.01), rest: others.filter((g) => g.worth < 0.01) };
+  // The rest don't show their points, so they go by kickoff. No time yet goes last.
+  const kickoff = (g) => (g.date ? Date.parse(g.date) : Number.MAX_VALUE);
+  return {
+    matter: others.filter((g) => g.worth >= 0.01),
+    rest: others.filter((g) => g.worth < 0.01).sort((a, b) => kickoff(a) - kickoff(b)),
+  };
 }
 
 export const worthText = (worth) => `${points(worth)} pts`;
