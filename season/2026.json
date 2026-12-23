@@ -1,6 +1,7 @@
 {
   "season": 2026,
   "team": "GB",
+  "quarterback": { "id": "4036378", "name": "Jordan Love" },
   "weeks": 18,
   "gamesExpected": 272,
   "conference": "NFC",

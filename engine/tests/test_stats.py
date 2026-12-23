@@ -1,0 +1,77 @@
+"""Checks on the stats, using small made-up lists. Run with: python3 -m unittest discover engine/tests"""
+import contextlib
+import io
+import json
+import pathlib
+import sys
+import unittest
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+import refresh
+import stats
+
+SEASON = json.loads((HERE.parent.parent / "season/2026.json").read_text())
+HONORS = json.loads((HERE.parent.parent / "season/2026-honors.json").read_text())
+
+
+def career(category, names, *rows):
+    return {"categories": [{"name": category, "names": names, "statistics": [
+        {"season": {"year": year}, "stats": list(numbers)} for year, *numbers in rows]}]}
+
+
+class Ranks(unittest.TestCase):
+    def test_first_is_best_either_way(self):
+        self.assertEqual(stats.place(30, [30, 20, 10]), {"rank": 1, "tied": False})
+        self.assertEqual(stats.place(30, [30, 20, 10], more_is_better=False), {"rank": 3, "tied": False})
+
+    def test_equal_numbers_share_a_rank(self):
+        self.assertEqual(stats.place(11, [15, 11, 11, 9]), {"rank": 2, "tied": True})
+        self.assertEqual(stats.place(9, [15, 11, 11, 9]), {"rank": 4, "tied": False})
+
+
+class Careers(unittest.TestCase):
+    names = ["gamesPlayed", "passingAttempts", "passingYards", "QBRating"]
+    love = career("passing", names, (2022, "4", "21", "195", "112.2"), (2023, "17", "579", "4,159", "96.1"),
+                  (2026, "14", "494", "3,877", "98.9"))
+
+    def test_best_leaves_out_this_season(self):
+        self.assertEqual(stats.best_before(self.love, "passing", "passingYards", 2026), {"value": 4159, "season": 2023})
+        self.assertIsNone(stats.best_before(self.love, "passing", "passingYards", 2022))
+
+    def test_a_few_throws_cant_be_a_career_best_average(self):
+        best = stats.best_before(self.love, "passing", "QBRating", 2026, lambda row: row["passingAttempts"] >= 238)
+        self.assertEqual(best, {"value": 96.1, "season": 2023})
+
+    def test_traded_player_uses_the_full_row(self):
+        traded = career("defensive", ["gamesPlayed", "sacks"], (2026, "5", "2"), (2026, "14", "9"), (2026, "9", "7"))
+        self.assertEqual(stats.this_season(traded, "defensive", 2026)["sacks"], 9)
+
+    def test_no_games_yet(self):
+        self.assertIsNone(stats.this_season(self.love, "defensive", 2026))
+
+
+class HandEditedFile(unittest.TestCase):
+    def test_has_what_the_page_needs(self):
+        self.assertTrue({"date", "source", "url", "note", "noteUntil"} <= set(HONORS["vote"]))
+        for player in HONORS["players"]:
+            self.assertTrue({"id", "name", "stats", "past"} <= set(player), player["name"])
+
+
+class Failures(unittest.TestCase):
+    def test_bad_stats_never_stop_the_odds(self):
+        fetch, saved = refresh.fetch, []
+        save = refresh.save
+        refresh.fetch = lambda url: {"code": 400}
+        refresh.save = lambda *a: saved.append(a)
+        try:
+            with contextlib.redirect_stdout(io.StringIO()) as printed:
+                refresh.save_stats(SEASON, HERE.parent.parent / "season", "now")
+        finally:
+            refresh.fetch, refresh.save = fetch, save
+        self.assertEqual(saved, [])
+        self.assertIn("Kept the old stats", printed.getvalue())
+
+
+if __name__ == "__main__":
+    unittest.main()

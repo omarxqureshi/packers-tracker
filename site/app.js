@@ -1,19 +1,12 @@
 // Loads the odds and draws the page.
 import { findEdge, goldShape, heightAt } from "./cut.js";
+import { $, make } from "./dom.js";
 import { LiveScores, liveView } from "./live.js";
 import { ROUGH, Seasons } from "./seasons.js";
+import { drawStats } from "./stats.js";
 import * as words from "./words.js";
 
-const $ = (selector, root = document) => root.querySelector(selector);
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-
-// Small helper for building elements. Text always goes in as plain text.
-function make(tag, className, ...children) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  node.append(...children);
-  return node;
-}
 
 // ---------------- The Cut ----------------
 
@@ -167,6 +160,30 @@ function drawRooting(data) {
     row(`${data.names[g.away]} at ${data.names[g.home]}`, null, when(g))));
 }
 
+// One small Cut per week. Weeks still to come stay empty.
+function drawHistory(data) {
+  const columns = words.historyColumns(data);
+  const key = columns.map((c) => c.label).join();
+  if (key !== drawHistory.key) {
+    drawHistory.key = key;
+    $("#weeks").replaceChildren(...columns.map((c) => make("li", c.odds === null ? "to-come" : "",
+      make("span", "week-odds", ""), make("div", "cut", make("div", "face")), make("span", "week-name", c.label))));
+    drawHistory.cuts = [...document.querySelectorAll("#weeks .cut")].map((box) => new Cut(box));
+  }
+  columns.forEach((c, i) => {
+    if (c.odds === null) return;
+    $(`#weeks li:nth-child(${i + 1}) .week-odds`).textContent = `${words.bigNumber(c.odds, 1)}%`;
+    drawHistory.cuts[i].show(c.odds);
+  });
+  $("#history-note").textContent = `The odds after each week’s games. Tracking began in Week ${data.history[0]?.week}.`;
+  const last = data.history.at(-1);
+  $("#moved").hidden = !last?.moves?.length;
+  if (!last?.moves?.length) return;
+  $("#moved h3").textContent = `What moved them in Week ${last.week}`;
+  $("#moved ul").replaceChildren(...last.moves.map((m) =>
+    row(`${data.names[m.winner]} beat the ${data.names[m.loser]}`, words.moveText(m.change))));
+}
+
 function drawFooter(data, trouble) {
   const now = new Date(data.playing ? Date.now() : data.updated).toLocaleString("en-US",
     { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
@@ -189,6 +206,7 @@ function draw(data, trouble = false) {
   drawOurGame(data);
   drawSoFar(data);
   drawRooting(data);
+  drawHistory(data);
   $("#this-week").hidden = $("#our-game").hidden && $("#so-far").hidden && $("#rooting").hidden;
   drawFooter(data, trouble);
 }
@@ -300,6 +318,8 @@ async function start() {
     const data = await reply.json();
     document.body.dataset.state = "ready";
     draw(data);
+    // Stats are extra. If they don't load, their sections stay hidden.
+    drawStats().catch((error) => console.warn(error));
     await startLive(data);
   } catch (error) {
     console.error(error);

@@ -1,0 +1,318 @@
+{
+ "updated": "2026-12-23T00:56:29Z",
+ "season": 2026,
+ "games": 14,
+ "quarterback": {
+  "name": "Jordan Love",
+  "games": 14,
+  "regulars": 29,
+  "stats": [
+   {
+    "label": "Passing yards",
+    "value": 3877.0,
+    "digits": 0,
+    "rank": 3,
+    "tied": false,
+    "best": {
+     "value": 4159.0,
+     "season": 2023
+    },
+    "average": false
+   },
+   {
+    "label": "Touchdown passes",
+    "value": 29.0,
+    "digits": 0,
+    "rank": 4,
+    "tied": false,
+    "best": {
+     "value": 32.0,
+     "season": 2023
+    },
+    "average": false
+   },
+   {
+    "label": "QBR",
+    "value": 70.7,
+    "digits": 1,
+    "rank": 7,
+    "tied": false,
+    "best": {
+     "value": 72.7,
+     "season": 2025
+    },
+    "average": true
+   },
+   {
+    "label": "Passer rating",
+    "value": 98.9,
+    "digits": 1,
+    "rank": 8,
+    "tied": false,
+    "best": {
+     "value": 101.2,
+     "season": 2025
+    },
+    "average": true
+   }
+  ]
+ },
+ "team": [
+  {
+   "group": "Offense",
+   "label": "Points a game",
+   "value": 24.1,
+   "digits": 1,
+   "rank": 12,
+   "tied": true
+  },
+  {
+   "group": "Offense",
+   "label": "Passing yards a game",
+   "value": 263.9,
+   "digits": 1,
+   "rank": 2,
+   "tied": false
+  },
+  {
+   "group": "Offense",
+   "label": "Rushing yards a game",
+   "value": 79.7,
+   "digits": 1,
+   "rank": 32,
+   "tied": false
+  },
+  {
+   "group": "Defense",
+   "label": "Points allowed a game",
+   "value": 22.4,
+   "digits": 1,
+   "rank": 14,
+   "tied": false
+  },
+  {
+   "group": "Defense",
+   "label": "Passing yards allowed a game",
+   "value": 190.8,
+   "digits": 1,
+   "rank": 4,
+   "tied": false
+  },
+  {
+   "group": "Defense",
+   "label": "Rushing yards allowed a game",
+   "value": 129.8,
+   "digits": 1,
+   "rank": 27,
+   "tied": false
+  },
+  {
+   "group": "Defense",
+   "label": "Takeaways",
+   "value": 26.0,
+   "digits": 0,
+   "rank": 2,
+   "tied": false
+  },
+  {
+   "group": "Overall",
+   "label": "Turnover margin",
+   "value": 7.0,
+   "digits": 0,
+   "rank": 5,
+   "tied": false
+  }
+ ],
+ "honors": {
+  "vote": {
+   "date": "2026-12-22",
+   "source": "Packers.com",
+   "url": "https://www.packers.com/news/it-s-the-final-week-to-vote-your-favorite-packers-to-the-pro-bowl-dec-22-2026",
+   "note": "Fan voting ends December 25. The Pro Bowl teams are expected December 30.",
+   "noteUntil": "2026-12-31"
+  },
+  "players": [
+   {
+    "name": "Jordan Love",
+    "position": "Quarterback",
+    "vote": {
+     "rank": 5,
+     "among": "NFC quarterbacks"
+    },
+    "past": "No Pro Bowls or All-Pro teams yet.",
+    "stats": [
+     {
+      "label": "passing yards",
+      "value": 3877.0,
+      "rank": 3,
+      "tied": false,
+      "games": 14,
+      "best": {
+       "value": 4159.0,
+       "season": 2023
+      }
+     },
+     {
+      "label": "touchdown passes",
+      "value": 29.0,
+      "rank": 4,
+      "tied": false,
+      "games": 14,
+      "best": {
+       "value": 32.0,
+       "season": 2023
+      }
+     }
+    ]
+   },
+   {
+    "name": "Xavier McKinney",
+    "position": "Safety",
+    "vote": {
+     "rank": 1,
+     "among": "all NFL free safeties"
+    },
+    "past": "First-team All-Pro and Pro Bowl in 2024. Second-team All-Pro in 2025.",
+    "stats": [
+     {
+      "label": "interceptions",
+      "value": 8.0,
+      "rank": 1,
+      "tied": false,
+      "games": 14,
+      "best": {
+       "value": 8.0,
+       "season": 2024
+      }
+     },
+     {
+      "label": "passes defended",
+      "value": 9.0,
+      "rank": 47,
+      "tied": true,
+      "games": 14,
+      "best": {
+       "value": 11.0,
+       "season": 2024
+      }
+     }
+    ]
+   },
+   {
+    "name": "Christian Watson",
+    "position": "Receiver",
+    "vote": {
+     "rank": 4,
+     "among": "NFC receivers"
+    },
+    "past": "No Pro Bowls or All-Pro teams yet.",
+    "stats": [
+     {
+      "label": "receiving yards",
+      "value": 1188.0,
+      "rank": 5,
+      "tied": false,
+      "games": 14,
+      "best": {
+       "value": 620.0,
+       "season": 2024
+      }
+     },
+     {
+      "label": "touchdown catches",
+      "value": 11.0,
+      "rank": 2,
+      "tied": true,
+      "games": 14,
+      "best": {
+       "value": 7.0,
+       "season": 2022
+      }
+     }
+    ]
+   },
+   {
+    "name": "Matthew Golden",
+    "position": "Receiver",
+    "vote": {
+     "rank": 6,
+     "among": "NFC receivers"
+    },
+    "past": "No Pro Bowls or All-Pro teams yet. Second season in the NFL.",
+    "stats": [
+     {
+      "label": "receiving yards",
+      "value": 1160.0,
+      "rank": 6,
+      "tied": false,
+      "games": 14,
+      "best": {
+       "value": 361.0,
+       "season": 2025
+      }
+     },
+     {
+      "label": "touchdown catches",
+      "value": 8.0,
+      "rank": 7,
+      "tied": true,
+      "games": 14,
+      "best": null
+     }
+    ]
+   },
+   {
+    "name": "Evan Williams",
+    "position": "Safety",
+    "vote": {
+     "rank": 2,
+     "among": "NFC strong safeties"
+    },
+    "past": "No Pro Bowls or All-Pro teams yet.",
+    "stats": [
+     {
+      "label": "tackles",
+      "value": 111.0,
+      "rank": 18,
+      "tied": false,
+      "games": 14,
+      "best": {
+       "value": 100.0,
+       "season": 2025
+      }
+     },
+     {
+      "label": "interceptions",
+      "value": 3.0,
+      "rank": 16,
+      "tied": true,
+      "games": 14,
+      "best": {
+       "value": 3.0,
+       "season": 2025
+      }
+     }
+    ]
+   },
+   {
+    "name": "Micah Parsons",
+    "position": "Pass rusher",
+    "past": "Pro Bowl every season from 2021 to 2025. First-team All-Pro in 2021, 2022 and 2025.",
+    "story": "Back since November 26, after a knee injury in December 2025.",
+    "stats": [
+     {
+      "label": "sacks",
+      "value": 3.0,
+      "rank": null,
+      "tied": false,
+      "games": 4,
+      "best": {
+       "value": 14.0,
+       "season": 2023
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

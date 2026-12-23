@@ -11,10 +11,10 @@ A public web page, designed for a phone first, that shows the Packers' playoff o
 1. **The Cut.** One diagonal splits the screen. The gold area equals the playoff odds. A short headline says what the number means. A small mark shows last week's odds.
 2. **This week.** The Packers' own game comes first, then any game that moves the odds by a point or more. If the rest barely matter, it says so.
 3. **What if.** Every remaining game in the simulator, grouped by week. Tap a winner and the diagonal moves. One button resets it.
-4. **How the odds have moved.** One point per week. It starts with two real points, 18.7% and 15.5%. Earlier weeks aren't invented.
+4. **How the odds have moved.** One point per week. It starts with two real points, 18.7% and 17.1%. Earlier weeks aren't invented.
 5. **Jordan Love.** Passing yards, touchdowns, QBR and passer rating with league ranks, plus how close he is to career highs.
-6. **The team, ranked.** Points, passing and rushing on offense. Points allowed, rushing allowed and takeaways on defense. Turnover margin overall.
-7. **Honors watch.** McKinney, Watson, Golden, Evan Williams, and Parsons as a comeback story. Tap for details.
+6. **The team, ranked.** Points, passing and rushing on offense. Points, passing and rushing allowed, plus takeaways, on defense. Turnover margin overall.
+7. **Honors watch.** Love, McKinney, Watson, Golden, Evan Williams, and Parsons as a comeback story. Tap for details.
 
 On a desktop, The Cut stays large and the sections below it sit in two columns.
 
@@ -73,6 +73,7 @@ ESPN's feed is unofficial. It could change without warning.
 | `season/2026-honors.json` | Pro Bowl and All-Pro facts, edited by hand |
 | `engine/simulate.py` | Your simulator, with the season data taken out |
 | `engine/refresh.py` | Gets new data, runs the simulator, writes the page's data |
+| `engine/stats.py` | Gets team and player stats and works out the league ranks |
 | `engine/tests/` | Checks on the simulator and the data |
 | `site/index.html`, `site/style.css` | What is on the page, and how it looks |
 | `site/app.js` | Loads the data and fills in the page |
@@ -80,6 +81,8 @@ ESPN's feed is unofficial. It could change without warning.
 | `site/words.js` | Turns the numbers into sentences |
 | `site/seasons.js` | Counts the saved seasons to answer "what if" and live questions |
 | `site/live.js` | Follows games in progress |
+| `site/stats.js` | Draws the Love, team and honors sections |
+| `site/dom.js` | Small helpers for building the page |
 | `tests/` | Checks on the page |
 | `site/data/` | What the scheduled job writes for the page to read |
 | `.github/workflows/refresh.yml` | Tells GitHub when to run the job and publish |

@@ -8,9 +8,10 @@ This is a fan project. It isn't connected to the Packers, the NFL or ESPN.
 
 1. `engine/refresh.py` gets scores and betting lines from ESPN's public feed.
 2. `engine/simulate.py` plays out the rest of the season 160,000 times, using the NFL's tiebreaker rules.
-3. The page in `site/` counts those saved seasons to show the odds, answer "what if" picks and follow live games.
+3. `engine/stats.py` gets team and player stats and works out where they rank.
+4. The page in `site/` counts those saved seasons to show the odds, answer "what if" picks and follow live games.
 
-GitHub runs steps 1 and 2 on a schedule, set in `.github/workflows/refresh.yml`.
+GitHub runs steps 1 to 3 on a schedule, set in `.github/workflows/refresh.yml`.
 
 ## Run it yourself
 

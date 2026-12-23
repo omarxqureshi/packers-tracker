@@ -1,0 +1,64 @@
+{
+  "vote": {
+    "date": "2026-12-22",
+    "source": "Packers.com",
+    "url": "https://www.packers.com/news/it-s-the-final-week-to-vote-your-favorite-packers-to-the-pro-bowl-dec-22-2026",
+    "note": "Fan voting ends December 25. The Pro Bowl teams are expected December 30.",
+    "noteUntil": "2026-12-31"
+  },
+  "players": [
+    {
+      "id": "4036378", "name": "Jordan Love", "position": "Quarterback",
+      "stats": [
+        { "category": "passing", "name": "passingYards", "label": "passing yards" },
+        { "category": "passing", "name": "passingTouchdowns", "label": "touchdown passes" }
+      ],
+      "vote": { "rank": 5, "among": "NFC quarterbacks" },
+      "past": "No Pro Bowls or All-Pro teams yet."
+    },
+    {
+      "id": "4241470", "name": "Xavier McKinney", "position": "Safety",
+      "stats": [
+        { "category": "defensive", "name": "interceptions", "label": "interceptions" },
+        { "category": "defensive", "name": "passesDefended", "label": "passes defended" }
+      ],
+      "vote": { "rank": 1, "among": "all NFL free safeties" },
+      "past": "First-team All-Pro and Pro Bowl in 2024. Second-team All-Pro in 2025."
+    },
+    {
+      "id": "4248528", "name": "Christian Watson", "position": "Receiver",
+      "stats": [
+        { "category": "receiving", "name": "receivingYards", "label": "receiving yards" },
+        { "category": "receiving", "name": "receivingTouchdowns", "label": "touchdown catches" }
+      ],
+      "vote": { "rank": 4, "among": "NFC receivers" },
+      "past": "No Pro Bowls or All-Pro teams yet."
+    },
+    {
+      "id": "4701936", "name": "Matthew Golden", "position": "Receiver",
+      "stats": [
+        { "category": "receiving", "name": "receivingYards", "label": "receiving yards" },
+        { "category": "receiving", "name": "receivingTouchdowns", "label": "touchdown catches" }
+      ],
+      "vote": { "rank": 6, "among": "NFC receivers" },
+      "past": "No Pro Bowls or All-Pro teams yet. Second season in the NFL."
+    },
+    {
+      "id": "4428863", "name": "Evan Williams", "position": "Safety",
+      "stats": [
+        { "category": "defensive", "name": "totalTackles", "label": "tackles" },
+        { "category": "defensive", "name": "interceptions", "label": "interceptions" }
+      ],
+      "vote": { "rank": 2, "among": "NFC strong safeties" },
+      "past": "No Pro Bowls or All-Pro teams yet."
+    },
+    {
+      "id": "4361423", "name": "Micah Parsons", "position": "Pass rusher",
+      "stats": [
+        { "category": "defensive", "name": "sacks", "label": "sacks" }
+      ],
+      "story": "Back since November 26, after a knee injury in December 2025.",
+      "past": "Pro Bowl every season from 2021 to 2025. First-team All-Pro in 2021, 2022 and 2025."
+    }
+  ]
+}

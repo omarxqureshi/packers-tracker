@@ -20,6 +20,11 @@ export function bigNumber(share, digits) {
 // 0% and 100% are kept for when there are no games left.
 export const notCertain = (share) => Math.min(0.9999, Math.max(0.0001, share));
 
+export function ordinal(n) {
+  const teen = n % 100 >= 11 && n % 100 <= 13;
+  return `${n}${(!teen && { 1: "st", 2: "nd", 3: "rd" }[n % 10]) || "th"}`;
+}
+
 const points = (change) => Math.abs(change * 100).toFixed(1);
 
 export const nextGame = (data) =>
@@ -138,4 +143,71 @@ export function gameTime(date, style = "short", zone) {
     : { weekday: "short", timeZone: zone });
   const time = when.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: zone });
   return `${day}, ${time}`;
+}
+
+// ---------------- Odds history ----------------
+
+// One column for each week tracked, one for right now if this week has started,
+// and an empty one for each week still to come.
+export function historyColumns(data) {
+  const columns = data.history.map((h) => ({ label: `Week ${h.week}`, odds: h.odds }));
+  const underway = Boolean(data.soFar?.length || data.playing);
+  if (underway) columns.push({ label: "Now", odds: data.odds });
+  const next = data.throughWeek + (underway ? 2 : 1);
+  for (let week = next; week <= data.weeks; week++) columns.push({ label: `Week ${week}`, odds: null });
+  return columns;
+}
+
+// ---------------- Stats ----------------
+
+const count = (value, digits = 0) =>
+  value.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits || 1 });
+
+export const statValue = (stat, signed = false) =>
+  `${signed && stat.value > 0 ? "+" : ""}${count(stat.value, stat.digits)}`.replace("-", "−");
+
+export const rankText = ({ rank, tied }) => `${tied ? "Tied " : ""}${ordinal(rank)}`;
+
+export function careerNote({ value, best, average }) {
+  if (!best) return average ? "" : "None before this season.";
+  if (average) return `Career best is ${count(best.value, 1)}, in ${best.season}.`;
+  if (value > best.value) return `A career high. The old one was ${count(best.value)}, in ${best.season}.`;
+  if (value === best.value) return `Matches a career high from ${best.season}.`;
+  return `${count(best.value - value)} short of a career high (${count(best.value)} in ${best.season}).`;
+}
+
+// Where a total ends up if every remaining game goes like the average so far.
+export function paceNote({ value, average }, played, teamGames) {
+  const left = 17 - teamGames;
+  return average || !left || !played ? "" : `On pace for ${count(Math.round(value + (value / played) * left))}.`;
+}
+
+const day = (date) => new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" });
+
+export const voteText = (vote, date) =>
+  `${ordinal(vote.rank)} among ${vote.among} in the Pro Bowl fan vote, as of ${day(date)}.`;
+
+const inTheNFL = (stat) =>
+  stat.rank === 1 ? `${stat.tied ? "tied for the most" : "the most"} in the NFL` : `${rankText(stat).toLowerCase()} in the NFL`;
+
+// The one line that shows before you tap.
+export function honorsHook({ stats: [main], result }) {
+  if (result) return result;
+  if (!main) return "Hasn’t played this season";
+  const total = `${count(main.value)} ${main.label}`;
+  if (main.rank && main.rank <= 10) return `${total}, ${inTheNFL(main)}`;
+  if (main.best && main.value > main.best.value) return `${total}, a career high`;
+  return `${total} in ${main.games} ${main.games === 1 ? "game" : "games"}`;
+}
+
+export function honorsFacts(player, voteDate) {
+  return [
+    player.story,
+    ...player.stats.map((s) => {
+      const rank = s.rank && s.rank <= 32 ? `, ${inTheNFL(s)}` : "";
+      return `${count(s.value)} ${s.label}${rank}. ${careerNote(s)}`;
+    }),
+    player.vote && voteText(player.vote, voteDate),
+    player.past,
+  ].filter(Boolean);
 }

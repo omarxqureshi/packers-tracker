@@ -19,6 +19,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 import simulate
+import stats
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCOREBOARD = ("https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
@@ -227,6 +228,16 @@ def load(path, default):
     return json.loads(path.read_text()) if path.exists() else default
 
 
+def save_stats(season, folder, now):
+    """Stats are extra. If they fail, the odds still go out and the old stats stay."""
+    try:
+        honors = json.loads((folder / f"{season['season']}-honors.json").read_text())
+        save(ROOT / "site/data/stats.json", {"updated": now, **stats.collect(season, honors, fetch)})
+        print("Saved the stats.")
+    except Exception as problem:
+        print(f"::warning::Kept the old stats, because the new ones failed: {problem!r}")
+
+
 def main():
     args = argparse.ArgumentParser()
     args.add_argument("--season", type=int, default=2026)
@@ -276,6 +287,7 @@ def main():
     save(ROOT / "site/data/seasons.bin.gz", blob)
     save(page_file, result)
     print(f"Saved. The seasons file is {len(blob) // 1024} KB.")
+    save_stats(season, folder, now)
 
 
 if __name__ == "__main__":
