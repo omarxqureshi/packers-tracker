@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T16:29:32Z",
+ "updated": "2026-12-25T08:07:14Z",
  "season": 2026,
  "games": 14,
  "quarterback": {
@@ -40,7 +40,7 @@
     "unit": "",
     "kind": "total",
     "rank": 4,
-    "tied": false,
+    "tied": true,
     "best": {
      "value": 32.0,
      "season": 2023
@@ -87,7 +87,7 @@
    },
    {
     "label": "QBR",
-    "value": 70.7,
+    "value": 70.6,
     "digits": 1,
     "unit": "",
     "kind": "average",
@@ -212,7 +212,7 @@
       "label": "touchdown passes",
       "value": 29.0,
       "rank": 4,
-      "tied": false,
+      "tied": true,
       "games": 14,
       "best": {
        "value": 32.0,
@@ -244,7 +244,7 @@
      {
       "label": "passes defended",
       "value": 9.0,
-      "rank": 47,
+      "rank": 48,
       "tied": true,
       "games": 14,
       "best": {
