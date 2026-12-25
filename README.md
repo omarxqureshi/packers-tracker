@@ -2,6 +2,8 @@
 
 **[See it live](https://omarxqureshi.github.io/packers-tracker/)**
 
+![The top of the page: the Packers' record, what they need this week, and their chance to make the playoffs](docs/screenshot.png)
+
 Built with JavaScript and Python, with help from Claude Code.
 
 A web page that shows the Green Bay Packers' playoff odds, why they moved, and who to root for this week. During games, the odds update live.
