@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-25T16:34:56Z",
+ "updated": "2026-12-26T02:01:54Z",
  "season": 2026,
- "games": 14,
+ "games": 15,
  "quarterback": {
   "name": "Jordan Love",
-  "games": 14,
+  "games": 15,
   "regulars": 29,
   "stats": [
    {
     "label": "Passing yards",
-    "value": 3877.0,
+    "value": 4147.0,
     "digits": 0,
     "unit": "",
     "kind": "total",
-    "rank": 3,
+    "rank": 1,
     "tied": false,
     "best": {
      "value": 4159.0,
@@ -22,11 +22,11 @@
    },
    {
     "label": "Total touchdowns",
-    "value": 33.0,
+    "value": 35.0,
     "digits": 0,
     "unit": "",
     "kind": "total",
-    "rank": 5,
+    "rank": 3,
     "tied": false,
     "best": {
      "value": 36.0,
@@ -35,12 +35,12 @@
    },
    {
     "label": "Touchdown passes",
-    "value": 29.0,
+    "value": 31.0,
     "digits": 0,
     "unit": "",
     "kind": "total",
-    "rank": 4,
-    "tied": true,
+    "rank": 3,
+    "tied": false,
     "best": {
      "value": 32.0,
      "season": 2023
@@ -48,12 +48,12 @@
    },
    {
     "label": "Interceptions",
-    "value": 10.0,
+    "value": 12.0,
     "digits": 0,
     "unit": "",
     "kind": "fewest",
-    "rank": 18,
-    "tied": true,
+    "rank": 24,
+    "tied": false,
     "best": {
      "value": 6.0,
      "season": 2025
@@ -61,11 +61,11 @@
    },
    {
     "label": "Completion %",
-    "value": 63.6,
+    "value": 63.1,
     "digits": 1,
     "unit": "%",
     "kind": "average",
-    "rank": 18,
+    "rank": 22,
     "tied": false,
     "best": {
      "value": 66.3,
@@ -78,7 +78,7 @@
     "digits": 1,
     "unit": "",
     "kind": "average",
-    "rank": 7,
+    "rank": 8,
     "tied": false,
     "best": {
      "value": 8.0,
@@ -87,11 +87,11 @@
    },
    {
     "label": "QBR",
-    "value": 70.6,
+    "value": 70.4,
     "digits": 1,
     "unit": "",
     "kind": "average",
-    "rank": 7,
+    "rank": 6,
     "tied": false,
     "best": {
      "value": 72.7,
@@ -100,7 +100,7 @@
    },
    {
     "label": "Passer rating",
-    "value": 98.9,
+    "value": 97.2,
     "digits": 1,
     "unit": "",
     "kind": "average",
@@ -117,10 +117,10 @@
   {
    "group": "Offense",
    "label": "Points a game",
-   "value": 24.1,
+   "value": 23.7,
    "digits": 1,
-   "rank": 12,
-   "tied": true
+   "rank": 13,
+   "tied": false
   },
   {
    "group": "Offense",
@@ -133,7 +133,7 @@
   {
    "group": "Offense",
    "label": "Rushing yards a game",
-   "value": 79.7,
+   "value": 76.6,
    "digits": 1,
    "rank": 32,
    "tied": false
@@ -141,7 +141,7 @@
   {
    "group": "Defense",
    "label": "Points allowed a game",
-   "value": 22.4,
+   "value": 22.3,
    "digits": 1,
    "rank": 14,
    "tied": false
@@ -149,15 +149,15 @@
   {
    "group": "Defense",
    "label": "Passing yards allowed a game",
-   "value": 190.8,
+   "value": 185.2,
    "digits": 1,
-   "rank": 4,
+   "rank": 3,
    "tied": false
   },
   {
    "group": "Defense",
    "label": "Rushing yards allowed a game",
-   "value": 129.8,
+   "value": 129.3,
    "digits": 1,
    "rank": 27,
    "tied": false
@@ -165,7 +165,7 @@
   {
    "group": "Defense",
    "label": "Takeaways",
-   "value": 26.0,
+   "value": 27.0,
    "digits": 0,
    "rank": 2,
    "tied": false
@@ -173,10 +173,10 @@
   {
    "group": "Overall",
    "label": "Turnover margin",
-   "value": 7.0,
+   "value": 6.0,
    "digits": 0,
    "rank": 5,
-   "tied": false
+   "tied": true
   }
  ],
  "honors": {
@@ -199,10 +199,10 @@
     "stats": [
      {
       "label": "passing yards",
-      "value": 3877.0,
-      "rank": 3,
+      "value": 4147.0,
+      "rank": 1,
       "tied": false,
-      "games": 14,
+      "games": 15,
       "best": {
        "value": 4159.0,
        "season": 2023
@@ -210,10 +210,10 @@
      },
      {
       "label": "touchdown passes",
-      "value": 29.0,
-      "rank": 4,
-      "tied": true,
-      "games": 14,
+      "value": 31.0,
+      "rank": 3,
+      "tied": false,
+      "games": 15,
       "best": {
        "value": 32.0,
        "season": 2023
@@ -235,7 +235,7 @@
       "value": 8.0,
       "rank": 1,
       "tied": false,
-      "games": 14,
+      "games": 15,
       "best": {
        "value": 8.0,
        "season": 2024
@@ -243,10 +243,10 @@
      },
      {
       "label": "passes defended",
-      "value": 9.0,
-      "rank": 48,
+      "value": 10.0,
+      "rank": 35,
       "tied": true,
-      "games": 14,
+      "games": 15,
       "best": {
        "value": 11.0,
        "season": 2024
@@ -265,10 +265,10 @@
     "stats": [
      {
       "label": "receiving yards",
-      "value": 1188.0,
+      "value": 1245.0,
       "rank": 5,
       "tied": false,
-      "games": 14,
+      "games": 15,
       "best": {
        "value": 620.0,
        "season": 2024
@@ -279,7 +279,7 @@
       "value": 11.0,
       "rank": 2,
       "tied": true,
-      "games": 14,
+      "games": 15,
       "best": {
        "value": 7.0,
        "season": 2022
@@ -298,10 +298,10 @@
     "stats": [
      {
       "label": "receiving yards",
-      "value": 1160.0,
+      "value": 1225.0,
       "rank": 6,
       "tied": false,
-      "games": 14,
+      "games": 15,
       "best": {
        "value": 361.0,
        "season": 2025
@@ -309,10 +309,10 @@
      },
      {
       "label": "touchdown catches",
-      "value": 8.0,
-      "rank": 7,
+      "value": 9.0,
+      "rank": 5,
       "tied": true,
-      "games": 14,
+      "games": 15,
       "best": null
      }
     ]
@@ -328,10 +328,10 @@
     "stats": [
      {
       "label": "tackles",
-      "value": 111.0,
-      "rank": 18,
+      "value": 122.0,
+      "rank": 11,
       "tied": false,
-      "games": 14,
+      "games": 15,
       "best": {
        "value": 100.0,
        "season": 2025
@@ -342,7 +342,7 @@
       "value": 3.0,
       "rank": 16,
       "tied": true,
-      "games": 14,
+      "games": 15,
       "best": {
        "value": 3.0,
        "season": 2025
@@ -358,10 +358,10 @@
     "stats": [
      {
       "label": "sacks",
-      "value": 3.0,
-      "rank": null,
-      "tied": false,
-      "games": 4,
+      "value": 5.0,
+      "rank": 53,
+      "tied": true,
+      "games": 5,
       "best": {
        "value": 14.0,
        "season": 2023
