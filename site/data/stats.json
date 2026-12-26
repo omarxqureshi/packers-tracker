@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T02:39:07Z",
+ "updated": "2026-12-26T15:41:34Z",
  "season": 2026,
  "games": 15,
  "quarterback": {
@@ -87,7 +87,7 @@
    },
    {
     "label": "QBR",
-    "value": 70.4,
+    "value": 70.3,
     "digits": 1,
     "unit": "",
     "kind": "average",
@@ -244,7 +244,7 @@
      {
       "label": "passes defended",
       "value": 10.0,
-      "rank": 35,
+      "rank": 36,
       "tied": true,
       "games": 15,
       "best": {
@@ -359,7 +359,7 @@
      {
       "label": "sacks",
       "value": 5.0,
-      "rank": 53,
+      "rank": 54,
       "tied": true,
       "games": 5,
       "best": {
