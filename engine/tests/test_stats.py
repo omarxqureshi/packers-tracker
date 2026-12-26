@@ -84,6 +84,45 @@ class Quarterback(unittest.TestCase):
         self.assertEqual(found["Completion %"], (63.6, 1))
 
 
+class LeagueListBehind(unittest.TestCase):
+    """After a game, a player's own page is ahead of ESPN's league lists for hours."""
+    names = ["gamesPlayed", "completions", "passingAttempts", "completionPct", "passingYards", "passingTouchdowns", "interceptions"]
+    listed = {"team": "GB", "completions": 314, "passingAttempts": 494, "completionPct": 63.563, "passingYards": 3877,
+              "passingTouchdowns": 29, "rushingTouchdowns": 4, "interceptions": 10}
+
+    def test_uses_his_page_when_it_is_ahead(self):
+        page = career("passing", self.names, (2026, "15", "335", "531", "63.1", "4,147", "31", "12"))
+        fresh = stats.newest(self.listed, page, 2026)
+        self.assertEqual((fresh["passingYards"], fresh["passingTouchdowns"], fresh["interceptions"]), (4147, 31, 12))
+        self.assertAlmostEqual(fresh["completionPct"], 63.089, places=3)
+        self.assertEqual((fresh["team"], fresh["rushingTouchdowns"]), ("GB", 4))   # the rest stays
+
+    def test_keeps_the_list_when_his_page_is_not_ahead(self):
+        for attempts in ("494", "460"):
+            page = career("passing", self.names, (2026, "14", "314", attempts, "63.6", "3,877", "29", "10"))
+            self.assertIs(stats.newest(self.listed, page, 2026), self.listed)
+
+    def test_teammates_are_ranked_on_new_numbers(self):
+        def player(id):
+            return {"id": id, "name": id, "stats": [{"category": "receiving", "name": "receivingYards", "label": "receiving yards"}]}
+
+        def ranks(watson, golden):
+            players = [player("watson"), player("golden")]
+            pages = [career("receiving", ["gamesPlayed", "receivingYards"], (2026, "15", yards)) for yards in (watson, golden)]
+            league = {"receivingYards": {"a": 1300, "b": 1200, "watson": 1188, "golden": 1160, "c": 1000}}
+            fresh = stats.catch_up(league, players, pages, 2026)
+            return [stats.watched(p, page, fresh, 2026)["stats"][0]["rank"] for p, page in zip(players, pages)]
+
+        self.assertEqual(ranks("1,245", "1,225"), [2, 3])      # both pass b, and aren't counted twice
+        self.assertEqual(ranks("1,188", "1,160"), [3, 4])      # nothing new, nothing changes
+
+    def test_below_the_list_has_no_rank(self):
+        player = {"id": "x", "name": "X", "stats": [{"category": "receiving", "name": "receivingYards", "label": "receiving yards"}]}
+        page = career("receiving", ["gamesPlayed", "receivingYards"], (2026, "15", "90"))
+        fresh = stats.catch_up({"receivingYards": {"a": 1300}}, [player], [page], 2026)
+        self.assertIsNone(stats.watched(player, page, fresh, 2026)["stats"][0]["rank"])
+
+
 class HandEditedFile(unittest.TestCase):
     def test_has_what_the_page_needs(self):
         self.assertTrue({"date", "source", "url", "note", "noteUntil"} <= set(HONORS["vote"]))

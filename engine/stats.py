@@ -92,6 +92,22 @@ def this_season(career, category, season):
     return max(rows, key=lambda r: r["gamesPlayed"], default=None)
 
 
+def newest(listed, career, season):
+    """A quarterback's numbers, from his own page if it's ahead of the league list.
+
+    After a game, ESPN updates each player's page hours before its league lists.
+    """
+    row = this_season(career, "passing", season)
+    if not row or (row["passingAttempts"] or 0) <= (listed["passingAttempts"] or 0):
+        return listed
+    scores = this_season(career, "scoring", season) or {}
+    fresh = {**listed, **{name: value for name, value in {**scores, **row}.items() if value is not None}}
+    # His page rounds these two, so work them out in full to rank them fairly.
+    fresh["completionPct"] = 100 * fresh["completions"] / fresh["passingAttempts"]
+    fresh["yardsPerPassAttempt"] = fresh["passingYards"] / fresh["passingAttempts"]
+    return fresh
+
+
 def team_numbers(page):
     """Each team's stats as {team: {(whose, category, name): value}}."""
     result = {}
@@ -120,7 +136,7 @@ def quarterback(who, page, career, teams, season):
         games = teams.get(p["team"], {}).get(("Own", "general", "gamesPlayed"), most_games)
         return (p["passingAttempts"] or 0) >= ATTEMPTS_PER_GAME * games
 
-    him = passers[who["id"]]
+    him = passers[who["id"]] = newest(passers[who["id"]], career, season)
     regulars = [p for p in passers.values() if regular(p)]
     stats = []
     for label, category, names, kind, digits, unit in PASSING:
@@ -141,6 +157,21 @@ def team_ranks(team, teams):
             for group, label, *key, more, digits in TEAM for key in [tuple(key)]]
 
 
+def catch_up(leaders, players, careers, season):
+    """The league lists, with everyone we follow brought up to date from their own pages.
+
+    It's done for all of them before anyone is ranked, or teammates would be
+    compared with each other's old numbers.
+    """
+    fresh = {name: dict(league) for name, league in leaders.items()}
+    for player, career in zip(players, careers):
+        for s in player["stats"]:
+            row, league = this_season(career, s["category"], season), leaders.get(s["name"])
+            if row and league and row[s["name"]] >= min(league.values()):
+                fresh[s["name"]][player["id"]] = row[s["name"]]
+    return fresh
+
+
 def watched(player, career, leaders, season):
     """One player on the honors watch. The facts come from the hand-edited file."""
     stats = []
@@ -151,7 +182,7 @@ def watched(player, career, leaders, season):
         value = row[s["name"]]
         # The leaders list stops at 60 players. Off the list means no rank.
         league = leaders.get(s["name"], {})
-        rank = place(value, league.values()) if value in league.values() else {"rank": None, "tied": False}
+        rank = place(value, league.values()) if player["id"] in league else {"rank": None, "tied": False}
         stats.append({"label": s["label"], "value": value, **rank, "games": int(row["gamesPlayed"]),
                       "best": best_before(career, s["category"], s["name"], season)})
     return {**{k: player[k] for k in ("name", "position", "vote", "past", "story", "result") if k in player}, "stats": stats}
@@ -168,6 +199,7 @@ def collect(season, honors, fetch):
         raise ValueError(f"expected stats for 32 teams, got {len(teams)}")
     leaders = {c["name"]: {x["athlete"]["$ref"].split("?")[0].split("/")[-1]: x["value"] for x in c["leaders"]}
                for c in leaders["categories"]}
+    leaders = catch_up(leaders, honors["players"], careers[1:], year)
     games = int(teams[season["team"]]["Own", "general", "gamesPlayed"])
     return {"season": year, "games": games, "quarterback": quarterback(season["quarterback"], passers, careers[0], teams, year),
             "team": team_ranks(season["team"], teams),
