@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T15:41:34Z",
+ "updated": "2026-12-27T01:55:38Z",
  "season": 2026,
  "games": 15,
  "quarterback": {
@@ -175,7 +175,7 @@
    "label": "Turnover margin",
    "value": 6.0,
    "digits": 0,
-   "rank": 5,
+   "rank": 6,
    "tied": true
   }
  ],
