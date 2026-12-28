@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T02:24:26Z",
+ "updated": "2026-12-28T20:00:50Z",
  "season": 2026,
  "games": 15,
  "quarterback": {
@@ -26,7 +26,7 @@
     "digits": 0,
     "unit": "",
     "kind": "total",
-    "rank": 3,
+    "rank": 4,
     "tied": false,
     "best": {
      "value": 36.0,
@@ -40,7 +40,7 @@
     "unit": "",
     "kind": "total",
     "rank": 3,
-    "tied": false,
+    "tied": true,
     "best": {
      "value": 32.0,
      "season": 2023
@@ -52,8 +52,8 @@
     "digits": 0,
     "unit": "",
     "kind": "fewest",
-    "rank": 24,
-    "tied": false,
+    "rank": 22,
+    "tied": true,
     "best": {
      "value": 6.0,
      "season": 2025
@@ -65,7 +65,7 @@
     "digits": 1,
     "unit": "%",
     "kind": "average",
-    "rank": 22,
+    "rank": 21,
     "tied": false,
     "best": {
      "value": 66.3,
@@ -78,7 +78,7 @@
     "digits": 1,
     "unit": "",
     "kind": "average",
-    "rank": 7,
+    "rank": 6,
     "tied": false,
     "best": {
      "value": 8.0,
@@ -87,7 +87,7 @@
    },
    {
     "label": "QBR",
-    "value": 70.2,
+    "value": 70.3,
     "digits": 1,
     "unit": "",
     "kind": "average",
@@ -212,7 +212,7 @@
       "label": "touchdown passes",
       "value": 31.0,
       "rank": 3,
-      "tied": false,
+      "tied": true,
       "games": 15,
       "best": {
        "value": 32.0,
@@ -244,7 +244,7 @@
      {
       "label": "passes defended",
       "value": 10.0,
-      "rank": 37,
+      "rank": 39,
       "tied": true,
       "games": 15,
       "best": {
@@ -266,7 +266,7 @@
      {
       "label": "receiving yards",
       "value": 1245.0,
-      "rank": 5,
+      "rank": 6,
       "tied": false,
       "games": 15,
       "best": {
@@ -299,7 +299,7 @@
      {
       "label": "receiving yards",
       "value": 1225.0,
-      "rank": 6,
+      "rank": 7,
       "tied": false,
       "games": 15,
       "best": {
@@ -329,8 +329,8 @@
      {
       "label": "tackles",
       "value": 122.0,
-      "rank": 11,
-      "tied": false,
+      "rank": 15,
+      "tied": true,
       "games": 15,
       "best": {
        "value": 100.0,
@@ -340,7 +340,7 @@
      {
       "label": "interceptions",
       "value": 3.0,
-      "rank": 16,
+      "rank": 20,
       "tied": true,
       "games": 15,
       "best": {
@@ -359,7 +359,7 @@
      {
       "label": "sacks",
       "value": 5.0,
-      "rank": 55,
+      "rank": 60,
       "tied": true,
       "games": 5,
       "best": {
