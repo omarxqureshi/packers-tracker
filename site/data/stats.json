@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T04:25:26Z",
+ "updated": "2026-12-29T17:15:21Z",
  "season": 2026,
  "games": 15,
  "quarterback": {
@@ -143,7 +143,7 @@
    "label": "Points allowed a game",
    "value": 22.3,
    "digits": 1,
-   "rank": 15,
+   "rank": 16,
    "tied": false
   },
   {
@@ -244,7 +244,7 @@
      {
       "label": "passes defended",
       "value": 10.0,
-      "rank": 39,
+      "rank": 40,
       "tied": true,
       "games": 15,
       "best": {
@@ -299,7 +299,7 @@
      {
       "label": "receiving yards",
       "value": 1225.0,
-      "rank": 7,
+      "rank": 8,
       "tied": false,
       "games": 15,
       "best": {
@@ -310,7 +310,7 @@
      {
       "label": "touchdown catches",
       "value": 9.0,
-      "rank": 5,
+      "rank": 6,
       "tied": true,
       "games": 15,
       "best": null
@@ -329,7 +329,7 @@
      {
       "label": "tackles",
       "value": 122.0,
-      "rank": 15,
+      "rank": 16,
       "tied": true,
       "games": 15,
       "best": {
@@ -359,8 +359,8 @@
      {
       "label": "sacks",
       "value": 5.0,
-      "rank": 60,
-      "tied": true,
+      "rank": null,
+      "tied": false,
       "games": 5,
       "best": {
        "value": 14.0,
