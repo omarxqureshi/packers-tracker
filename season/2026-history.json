@@ -30,5 +30,17 @@
     "change": -0.0146
    }
   ]
+ },
+ {
+  "week": 16,
+  "odds": 0.0542,
+  "source": "this engine",
+  "moves": [
+   {
+    "winner": "CHI",
+    "loser": "GB",
+    "change": -0.1088
+   }
+  ]
  }
 ]
