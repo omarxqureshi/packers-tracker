@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T17:11:03Z",
+ "updated": "2027-01-01T08:55:01Z",
  "season": 2026,
  "games": 15,
  "quarterback": {
@@ -13,7 +13,7 @@
     "digits": 0,
     "unit": "",
     "kind": "total",
-    "rank": 1,
+    "rank": 2,
     "tied": false,
     "best": {
      "value": 4159.0,
@@ -87,7 +87,7 @@
    },
    {
     "label": "QBR",
-    "value": 70.3,
+    "value": 70.4,
     "digits": 1,
     "unit": "",
     "kind": "average",
@@ -159,7 +159,7 @@
    "label": "Rushing yards allowed a game",
    "value": 129.3,
    "digits": 1,
-   "rank": 27,
+   "rank": 26,
    "tied": false
   },
   {
@@ -200,7 +200,7 @@
      {
       "label": "passing yards",
       "value": 4147.0,
-      "rank": 1,
+      "rank": 2,
       "tied": false,
       "games": 15,
       "best": {
@@ -244,7 +244,7 @@
      {
       "label": "passes defended",
       "value": 10.0,
-      "rank": 40,
+      "rank": 41,
       "tied": true,
       "games": 15,
       "best": {
@@ -277,7 +277,7 @@
      {
       "label": "touchdown catches",
       "value": 11.0,
-      "rank": 2,
+      "rank": 3,
       "tied": true,
       "games": 15,
       "best": {
@@ -310,7 +310,7 @@
      {
       "label": "touchdown catches",
       "value": 9.0,
-      "rank": 6,
+      "rank": 7,
       "tied": true,
       "games": 15,
       "best": null

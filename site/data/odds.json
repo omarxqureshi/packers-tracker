@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T17:11:03Z",
+ "updated": "2027-01-01T08:55:01Z",
  "season": 2026,
  "weeks": 18,
  "team": "GB",
@@ -9,9 +9,9 @@
   0
  ],
  "throughWeek": 16,
- "odds": 0.052,
+ "odds": 0.0523,
  "seeds": {
-  "7": 0.052
+  "7": 0.0523
  },
  "seasons": 160000,
  "games": [
@@ -22,10 +22,10 @@
    "home": "JAX",
    "away": "WSH",
    "tv": "NBC",
-   "homeChance": 0.7269,
+   "homeChance": 0.7292,
    "from": "line",
-   "ifHome": 0.0519,
-   "ifAway": 0.0525
+   "ifHome": 0.0517,
+   "ifAway": 0.0537
   },
   {
    "id": "401873165",
@@ -34,10 +34,10 @@
    "home": "DAL",
    "away": "NYG",
    "tv": "Fox",
-   "homeChance": 0.5874,
+   "homeChance": 0.595,
    "from": "line",
-   "ifHome": 0.0517,
-   "ifAway": 0.0525
+   "ifHome": 0.0528,
+   "ifAway": 0.0515
   },
   {
    "id": "401873163",
@@ -46,10 +46,10 @@
    "home": "NYJ",
    "away": "MIN",
    "tv": "CBS",
-   "homeChance": 0.363,
+   "homeChance": 0.3656,
    "from": "line",
-   "ifHome": 0.0508,
-   "ifAway": 0.0527
+   "ifHome": 0.0522,
+   "ifAway": 0.0523
   },
   {
    "id": "401873159",
@@ -58,10 +58,10 @@
    "home": "TB",
    "away": "LAR",
    "tv": "Fox",
-   "homeChance": 0.3639,
+   "homeChance": 0.361,
    "from": "line",
-   "ifHome": 0.0523,
-   "ifAway": 0.0519
+   "ifHome": 0.0539,
+   "ifAway": 0.0514
   },
   {
    "id": "401873167",
@@ -70,9 +70,9 @@
    "home": "CAR",
    "away": "SEA",
    "tv": "CBS",
-   "homeChance": 0.3665,
+   "homeChance": 0.3712,
    "from": "line",
-   "ifHome": 0.1417,
+   "ifHome": 0.1404,
    "ifAway": 0.0
   },
   {
@@ -82,10 +82,10 @@
    "home": "CHI",
    "away": "DET",
    "tv": "Fox",
-   "homeChance": 0.6778,
+   "homeChance": 0.6732,
    "from": "line",
-   "ifHome": 0.0515,
-   "ifAway": 0.0532
+   "ifHome": 0.0519,
+   "ifAway": 0.0531
   },
   {
    "id": "401873170",
@@ -94,10 +94,10 @@
    "home": "SF",
    "away": "PHI",
    "tv": "Fox",
-   "homeChance": 0.911,
+   "homeChance": 0.8944,
    "from": "line",
-   "ifHome": 0.0519,
-   "ifAway": 0.0529
+   "ifHome": 0.0524,
+   "ifAway": 0.051
   },
   {
    "id": "401873171",
@@ -106,9 +106,9 @@
    "home": "GB",
    "away": "HOU",
    "tv": "ESPN",
-   "homeChance": 0.6092,
+   "homeChance": 0.6121,
    "from": "line",
-   "ifHome": 0.0853,
+   "ifHome": 0.0856,
    "ifAway": 0.0
   },
   {
@@ -118,9 +118,9 @@
    "home": "GB",
    "away": "DET",
    "tv": "",
-   "homeChance": 0.5109,
+   "homeChance": 0.5126,
    "from": "rating",
-   "ifHome": 0.1015,
+   "ifHome": 0.1017,
    "ifAway": 0.0
   },
   {
@@ -130,9 +130,9 @@
    "home": "LAR",
    "away": "SEA",
    "tv": "",
-   "homeChance": 0.4449,
+   "homeChance": 0.4462,
    "from": "rating",
-   "ifHome": 0.1172,
+   "ifHome": 0.1171,
    "ifAway": 0.0
   },
   {
@@ -142,10 +142,10 @@
    "home": "MIN",
    "away": "CHI",
    "tv": "",
-   "homeChance": 0.4873,
+   "homeChance": 0.4866,
    "from": "rating",
-   "ifHome": 0.052,
-   "ifAway": 0.0521
+   "ifHome": 0.0509,
+   "ifAway": 0.0535
   },
   {
    "id": "401873186",
@@ -154,10 +154,10 @@
    "home": "NO",
    "away": "TB",
    "tv": "",
-   "homeChance": 0.5417,
+   "homeChance": 0.5443,
    "from": "rating",
-   "ifHome": 0.0517,
-   "ifAway": 0.0524
+   "ifHome": 0.0525,
+   "ifAway": 0.0521
   },
   {
    "id": "401873182",
@@ -166,10 +166,10 @@
    "home": "NYG",
    "away": "PHI",
    "tv": "",
-   "homeChance": 0.6905,
+   "homeChance": 0.6771,
    "from": "rating",
-   "ifHome": 0.0522,
-   "ifAway": 0.0516
+   "ifHome": 0.0523,
+   "ifAway": 0.0521
   },
   {
    "id": "401873184",
@@ -178,10 +178,10 @@
    "home": "ARI",
    "away": "SF",
    "tv": "",
-   "homeChance": 0.1416,
+   "homeChance": 0.1527,
    "from": "rating",
-   "ifHome": 0.0518,
-   "ifAway": 0.0521
+   "ifHome": 0.052,
+   "ifAway": 0.0523
   },
   {
    "id": "401873175",
@@ -190,10 +190,10 @@
    "home": "WSH",
    "away": "DAL",
    "tv": "",
-   "homeChance": 0.5043,
+   "homeChance": 0.5002,
    "from": "rating",
-   "ifHome": 0.0523,
-   "ifAway": 0.0517
+   "ifHome": 0.0517,
+   "ifAway": 0.0528
   },
   {
    "id": "401873172",
@@ -202,10 +202,10 @@
    "home": "CAR",
    "away": "ATL",
    "tv": "",
-   "homeChance": 0.7212,
+   "homeChance": 0.7224,
    "from": "rating",
-   "ifHome": 0.0519,
-   "ifAway": 0.0523
+   "ifHome": 0.0524,
+   "ifAway": 0.0519
   }
  ],
  "names": {
